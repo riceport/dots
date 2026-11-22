@@ -13,7 +13,6 @@ Item {
     property bool alternativeVisibleCondition: false
     property bool opacityOnly: false
     property bool popupActive: false
-    // Keep popup windows alive during their fade out, matching end-4's tooltip behavior.
     property int compositorFadeMs: 0
     property int compositorFadeInMs: compositorFadeMs
     readonly property bool keepsAlive: root.opacityOnly || root.compositorFadeMs > 0
