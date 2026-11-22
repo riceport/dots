@@ -744,6 +744,7 @@ Singleton {
                 property int pinsVersion: 0
                 property bool taskbarHoverOnly: true
                 property bool nativeTaskbar: false
+                property bool dockStableHover: true
                 property bool backgroundBehindIcons: true
                 property bool ownWallpaper: false
                 property bool superDrag: true
