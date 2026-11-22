@@ -11,6 +11,12 @@ Item {
     property string text: ""
     property bool extraVisibleCondition: true
     property bool alternativeVisibleCondition: false
+    property bool opacityOnly: false
+    property bool popupActive: false
+    // Keep popup windows alive during their fade out, matching end-4's tooltip behavior.
+    property int compositorFadeMs: 0
+    property int compositorFadeInMs: compositorFadeMs
+    readonly property bool keepsAlive: root.opacityOnly || root.compositorFadeMs > 0
     property real horizontalPadding: 10
     property real verticalPadding: 5
     property real horizontalMargin: horizontalPadding
@@ -28,22 +34,79 @@ Item {
     property Component defaultContentComponent: StyledToolTipContent {
         anchors.centerIn: parent
         text: root.text
-        shown: true
+        shown: false
+        opacityOnly: root.opacityOnly
         horizontalPadding: root.horizontalPadding
         verticalPadding: root.verticalPadding
     }
 
     onInternalVisibleConditionChanged: {
-        if (root.internalVisibleCondition && !root.contentItem)
+        const animated = root.contentItem && "shown" in root.contentItem;
+        if (!root.internalVisibleCondition) {
+            if (root.compositorFadeMs > 0 && root.contentItem) {
+                compositorFade.stop();
+                compositorFade.from = root.contentItem.opacity;
+                compositorFade.to = 0;
+                compositorFade.duration = root.compositorFadeMs;
+                compositorFade.start();
+                return;
+            }
+            if (animated)
+                root.contentItem.shown = false;
+            if (root.opacityOnly && root.contentItem)
+                dismissTimer.restart();
+            return;
+        }
+        dismissTimer.stop();
+        if (!root.contentItem)
             root.contentItem = root.defaultContentComponent.createObject(root, {
                 "parent": null
             });
+        if (root.keepsAlive)
+            root.popupActive = true;
+        if (root.compositorFadeMs > 0 && root.contentItem) {
+            compositorFade.stop();
+            if (root.contentItem.opacity >= 1)
+                root.contentItem.opacity = 0;
+            compositorFade.from = root.contentItem.opacity;
+            compositorFade.to = 1;
+            compositorFade.duration = root.compositorFadeInMs;
+            compositorFade.start();
+        }
+        if (root.contentItem && "shown" in root.contentItem) {
+            Qt.callLater(() => {
+                if (root.internalVisibleCondition && root.contentItem)
+                    root.contentItem.shown = true;
+            });
+        }
+    }
+
+    NumberAnimation {
+        id: compositorFade
+        target: root.contentItem
+        property: "opacity"
+        easing.type: Easing.OutCubic
+        onFinished: {
+            if (compositorFade.to !== 0)
+                return;
+            if (root.contentItem && "shown" in root.contentItem)
+                root.contentItem.shown = false;
+            root.popupActive = false;
+        }
+    }
+
+    Timer {
+        id: dismissTimer
+        interval: Appearance.animation.elementMoveFast.duration
+        repeat: false
+        onTriggered: root.popupActive = false
     }
 
     Loader {
         id: tooltipLoader
         anchors.fill: parent
-        active: root.internalVisibleCondition && root.contentItem !== null
+        active: (root.keepsAlive ? root.popupActive : root.internalVisibleCondition)
+            && root.contentItem !== null
         sourceComponent: PopupWindow {
             visible: true
             anchor {

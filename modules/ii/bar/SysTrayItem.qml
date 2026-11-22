@@ -108,6 +108,9 @@ MouseArea {
 
     PopupToolTip {
         id: tooltip
+        opacityOnly: Platform.isWindows
+        compositorFadeMs: Platform.isWindows ? 800 : 0
+        compositorFadeInMs: Platform.isWindows ? 300 : 0
         extraVisibleCondition: root.containsMouse
         alternativeVisibleCondition: extraVisibleCondition
         anchorEdges: (!Config.options.bar.bottom && !Config.options.bar.vertical) ? Edges.Bottom : Edges.Top
