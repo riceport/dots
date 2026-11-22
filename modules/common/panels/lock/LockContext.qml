@@ -22,10 +22,6 @@ Scope {
     property bool fingerprintsConfigured: false
     property var targetAction: LockContext.ActionEnum.Unlock
     property bool alsoInhibitIdle: false
-    // Windows: after the third wrong password no more are taken, and Windows'
-    // own lock is offered, as Arch's pam_faillock locks the account after
-    // three. The count survives the field being cleared; a good unlock and a
-    // new lock reset it.
     property int failedAttempts: 0
     readonly property int maxFailedAttempts: 3
     readonly property bool attemptsExhausted: Platform.isWindows && root.failedAttempts >= root.maxFailedAttempts
@@ -58,10 +54,6 @@ Scope {
         stopFingerPam();
     }
 
-    // Windows: the first lock asks for the lock screen's own password, typed
-    // twice. Only for a minute after locking, while whoever locked is still
-    // there: later, someone finding the screen locked could set one and walk
-    // in, so it goes away until the next lock and Windows Hello unlocks.
     property bool setupExpired: false
     readonly property bool setupNeeded: Platform.isWindows && (Config.options.lock.windowsUnlock ?? "") === "" && !root.setupExpired
     Timer {
@@ -126,8 +118,6 @@ Scope {
         id: passwordClearTimer
         interval: 10000
         onTriggered: {
-            // Not while Windows Hello is being answered: it takes its time,
-            // and this wiped the password being set before Hello came back.
             if (root.unlockInProgress) {
                 passwordClearTimer.restart();
                 return;
@@ -148,8 +138,6 @@ Scope {
     function tryUnlock(alsoInhibitIdle = false) {
         root.alsoInhibitIdle = alsoInhibitIdle;
         root.unlockInProgress = true;
-        // Windows has no PAM: Windows Hello confirms the user (PIN,
-        // fingerprint, face or password) in its own dialog.
         if (Platform.isWindows) {
             if (root.attemptsExhausted) {
                 root.unlockInProgress = false;
@@ -160,9 +148,6 @@ Scope {
                 root.submitSetup();
                 return;
             }
-            // A typed password is checked quietly (the lock screen's own, or
-            // the account's); an empty field asks Windows Hello, for a PIN,
-            // fingerprint or face.
             if (root.currentText.length === 0)
                 WindowsNative.session?.verifyUser("Unlock illogical-impulse");
             else if (Config.options.lock.windowsUnlock === "password")
@@ -179,14 +164,10 @@ Scope {
         function onUserVerified(verified, result) {
             if (!root.unlockInProgress)
                 return;
-            // No lock screen password saved (the file went away): Windows Hello.
             if (result === 101) {
                 WindowsNative.session?.verifyUser("Unlock illogical-impulse");
                 return;
             }
-            // Windows Hello that can't be asked (no device, not set up, off by
-            // policy, or no answer at all) mustn't keep anyone locked out: this
-            // lock is a screen over the session, not Windows' own lock.
             const unavailable = result === -1 || result === 1 || result === 2 || result === 3;
             if (root.setupPending) {
                 root.setupPending = false;
@@ -213,7 +194,6 @@ Scope {
             root.unlockInProgress = false;
             GlobalStates.screenUnlockFailed = true;
             root.showFailure = true;
-            // Windows Hello cancelled isn't a wrong guess.
             if (result === 6)
                 return;
             root.failedAttempts += 1;

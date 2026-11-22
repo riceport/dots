@@ -254,7 +254,6 @@ MouseArea {
         }
     }
 
-    // Windows: the first lock sets the lock screen's password
     property bool setupMismatched: false
     Item {
         id: setupCardWrapper
@@ -324,7 +323,6 @@ MouseArea {
         }
     }
 
-    // Windows: after too many wrong passwords
     Item {
         id: attemptsCardWrapper
         visible: root.context.attemptsExhausted
