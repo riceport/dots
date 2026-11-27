@@ -270,9 +270,13 @@ FloatingWindow {
 
                         ColumnLayout {
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             spacing: -2
 
                             StyledText {
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                elide: Text.ElideRight
                                 text: Translation.tr("Settings")
                                 font.pixelSize: Appearance.font.pixelSize.larger
                                 font.weight: Font.DemiBold
@@ -280,6 +284,9 @@ FloatingWindow {
                             }
 
                             StyledText {
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                elide: Text.ElideRight
                                 text: "ii-windows"
                                 font.pixelSize: Appearance.font.pixelSize.smaller
                                 color: Appearance.colors.colSubtext
