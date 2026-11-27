@@ -14,6 +14,8 @@ TabButton {
     property string buttonText
     property bool expanded: false
     property bool showToggledHighlight: true
+    property bool settled: false
+    Component.onCompleted: Qt.callLater(() => root.settled = true)
     readonly property real visualWidth: root.expanded ? root.baseSize + 20 + itemText.implicitWidth : root.baseSize
 
     property real baseSize: 56
@@ -71,6 +73,7 @@ TabButton {
                 }
             }
             transitions: Transition {
+                enabled: root.settled
                 AnchorAnimation {
                     duration: Appearance.animation.elementMoveFast.duration
                     easing.type: Appearance.animation.elementMoveFast.type
@@ -143,6 +146,7 @@ TabButton {
                 }
             }
             transitions: Transition {
+                enabled: root.settled
                 AnchorAnimation {
                     duration: Appearance.animation.elementMoveFast.duration
                     easing.type: Appearance.animation.elementMoveFast.type
