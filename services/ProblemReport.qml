@@ -14,7 +14,7 @@ Singleton {
     property string zipPath: ""
     property string lastError: ""
     property bool includeCrashDump: false
-    readonly property string newIssueUrl: "https://github.com/nunreasonable/ii-windows/issues/new"
+    readonly property string newIssueUrl: "https://github.com/riceport/riceport/issues/new"
     readonly property var styleNames: ({
             "ii": "illogical-impulse (ii)",
             "end4pc": "end4-pC"
@@ -37,7 +37,7 @@ Singleton {
 
     function issueSummary() {
         return [
-            `ii-windows version: ${SelfUpdate.displayVersion}`,
+            `Riceport version: ${SelfUpdate.displayVersion}`,
             `Architecture: ${root.arch}`,
             `Visual style: ${root.styleNames[Config.options.appearance.visualStyle] ?? Config.options.appearance.visualStyle}`,
             `Panel family: ${Config.options.panelFamily}`,

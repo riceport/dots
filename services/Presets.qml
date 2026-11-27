@@ -1259,7 +1259,7 @@ Singleton {
         ownedProc.command = [root.curlBin, "-sS", "-m", "20", "-w", "\nHTTP_STATUS:%{http_code}",
             "-H", "Accept: application/vnd.github+json",
             "-H", "X-GitHub-Api-Version: 2022-11-28",
-            "-H", "User-Agent: ii-windows-presets",
+            "-H", "User-Agent: riceport-presets",
             url];
         ownedProc.running = true;
     }
@@ -1407,7 +1407,7 @@ Singleton {
             "-K", "-",
             "-H", "Accept: application/vnd.github+json",
             "-H", "X-GitHub-Api-Version: 2022-11-28",
-            "-H", "User-Agent: ii-windows-presets",
+            "-H", "User-Agent: riceport-presets",
             "https://api.github.com/user"];
         verifyTokenProc.token = token;
         verifyTokenProc.stdinEnabled = true;
@@ -1554,7 +1554,7 @@ Singleton {
             "-K", "-",
             "-H", "Accept: application/vnd.github+json",
             "-H", "X-GitHub-Api-Version: 2022-11-28",
-            "-H", "User-Agent: ii-windows-presets"];
+            "-H", "User-Agent: riceport-presets"];
         if (bodyObj !== null) {
             ghApiBodyFile.setText(JSON.stringify(bodyObj));
             args.push("-H", "Content-Type: application/json", "--data-binary", `@${root.ghApiBodyPath}`);

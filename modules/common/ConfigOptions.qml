@@ -683,7 +683,7 @@ JsonAdapter {
             property int gapsOut: 5
             property bool preserveSplit: true
             property list<string> excluded: [
-                "title:illogical-impulse Settings",
+                "title:Riceport Settings",
                 "title:*Welcome",
                 "title:Picture-in-Picture*",
                 "title:Picture in picture*"

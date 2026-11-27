@@ -57,7 +57,7 @@ FloatingWindow {
     }
 
     visible: content.pageShown || root.forceShown
-    title: "illogical-impulse Settings"
+    title: "Riceport Settings"
     implicitWidth: 1100
     implicitHeight: 750
     minimumSize: Qt.size(750, 500)

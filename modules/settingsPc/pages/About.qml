@@ -242,7 +242,7 @@ ContentPage {
                 : SelfUpdate.lastError !== ""
                     ? SelfUpdate.lastError
                     : SelfUpdate.installedVersion !== ""
-                        ? Translation.tr("ii-windows %1 is up to date.").arg(SelfUpdate.displayVersion)
+                        ? Translation.tr("Riceport %1 is up to date.").arg(SelfUpdate.displayVersion)
                         : Translation.tr("Couldn't determine the installed version.")
         }
 
@@ -294,7 +294,7 @@ ContentPage {
                         ? Translation.tr("Couldn't create the report: %1").arg(ProblemReport.lastError)
                         : ProblemReport.zipPath !== ""
                             ? Translation.tr("Saved %1. Attach it to the issue that just opened.").arg(ProblemReport.zipPath)
-                            : Translation.tr("Saves ii's logs and some system info (Windows build, GPU, screens, fonts) to a zip in Documents\\ii-windows\\reports, opens a new issue on GitHub with the version, style and Windows fields filled in, and copies those fields to the clipboard. Your user name is taken out of the paths; have a look at the files before you send them. A crash dump helps with crashes, but it can hold bits of what ii had in memory, like clipboard text or chats, so it only goes in if you turn it on.")
+                            : Translation.tr("Saves Riceport's logs and some system info (Windows build, GPU, screens, fonts) to a zip in Documents\\Riceport\\reports, opens a new issue on GitHub with the version, style and Windows fields filled in, and copies those fields to the clipboard. Your user name is taken out of the paths; have a look at the files before you send them. A crash dump helps with crashes, but it can hold bits of what ii had in memory, like clipboard text or chats, so it only goes in if you turn it on.")
         }
 
         GroupedList {
@@ -376,7 +376,7 @@ ContentPage {
             iconShape: W.MaterialShape.Shape.Square
             label: "GitHub"
             value: Translation.tr("ii for Windows")
-            clickAction: () => Qt.openUrlExternally("https://github.com/nunreasonable/dots-hyprland/tree/ii-windows")
+            clickAction: () => Qt.openUrlExternally("https://github.com/riceport/dots")
         }
         AboutCard {
             visible: Platform.isWindows
@@ -385,7 +385,7 @@ ContentPage {
             iconShape: W.MaterialShape.Shape.Burst
             label: "GitHub"
             value: Translation.tr("Quickshell for Windows")
-            clickAction: () => Qt.openUrlExternally("https://github.com/nunreasonable/quickshell/tree/windows")
+            clickAction: () => Qt.openUrlExternally("https://github.com/riceport/quickshell")
         }
     }
 }

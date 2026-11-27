@@ -48,7 +48,7 @@ FloatingWindow {
     }
 
     visible: true
-    title: "illogical-impulse Settings"
+    title: "Riceport Settings"
     readonly property real screenWidth: root.screen?.width ?? 1920
     readonly property real screenHeight: root.screen?.height ?? 1080
     readonly property real fitWidth: Math.min(1100, root.screenWidth - 80)

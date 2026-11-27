@@ -12,7 +12,7 @@ Singleton {
     readonly property bool running: proc.running
     property string lastError: ""
     property bool fellBack: false
-    readonly property var notifyArgs: ["-a", "ii-windows", "-i", "illogical-impulse"]
+    readonly property var notifyArgs: ["-a", "Riceport", "-i", "illogical-impulse"]
 
     function describeError(raw) {
         const line = String(raw ?? "").split(/\r?\n/).find(l => l.startsWith("IIW-ERROR:")) ?? "";

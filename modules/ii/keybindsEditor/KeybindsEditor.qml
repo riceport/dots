@@ -14,7 +14,7 @@ import Quickshell.Hyprland
 Scope {
     id: root
 
-    readonly property string userPath: `${Directories.shellConfig}/keybinds.json`
+    readonly property string userPath: Directories.userKeybindsPath
     readonly property string defaultPath: Quickshell.shellPath("defaults/windows/keybinds.json")
     readonly property bool open: GlobalStates.keybindsEditorOpen
 

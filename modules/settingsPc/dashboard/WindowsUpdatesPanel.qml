@@ -79,7 +79,7 @@ ColumnLayout {
             : SelfUpdate.lastError !== ""
                 ? SelfUpdate.lastError
                 : SelfUpdate.installedVersion !== ""
-                    ? Translation.tr("ii-windows %1 is up to date.").arg(SelfUpdate.displayVersion)
+                    ? Translation.tr("Riceport %1 is up to date.").arg(SelfUpdate.displayVersion)
                     : Translation.tr("Couldn't determine the installed version.")
     }
 

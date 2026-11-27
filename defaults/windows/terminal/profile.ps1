@@ -55,7 +55,7 @@ if ($IiClassicConsole) {
 }
 
 $IiOhMyPoshThemeName = if ($IiConsoleHasGlyphs) { 'ii.omp.json' } else { 'ii.plain.omp.json' }
-$IiOhMyPoshTheme = Join-Path $env:LOCALAPPDATA "quickshell\State\user\generated\terminal\$IiOhMyPoshThemeName"
+$IiOhMyPoshTheme = Join-Path $env:LOCALAPPDATA "Riceport\state\user\generated\terminal\$IiOhMyPoshThemeName"
 if ((Get-Command oh-my-posh -ErrorAction SilentlyContinue) -and (Test-Path -LiteralPath $IiOhMyPoshTheme)) {
     oh-my-posh init pwsh --config $IiOhMyPoshTheme | Invoke-Expression
 } elseif (Get-Command starship -ErrorAction SilentlyContinue) {
@@ -70,7 +70,7 @@ if ((Get-Command oh-my-posh -ErrorAction SilentlyContinue) -and (Test-Path -Lite
     Enable-TransientPrompt
 }
 
-$IiSequencesPath = Join-Path $env:LOCALAPPDATA 'quickshell\State\user\generated\terminal\sequences.txt'
+$IiSequencesPath = Join-Path $env:LOCALAPPDATA 'Riceport\state\user\generated\terminal\sequences.txt'
 if (Test-Path -LiteralPath $IiSequencesPath) {
     if ($Host.Name -eq 'ConsoleHost' -and -not $env:WT_SESSION) {
         try {
@@ -200,10 +200,10 @@ if ($IiClassicConsole) {
             }
         }
 
-        $iiConfigPath = Join-Path $env:LOCALAPPDATA 'illogical-impulse\config.json'
+        $iiConfigPath = Join-Path $env:LOCALAPPDATA 'Riceport\global.json'
         $iiTransparent = $false
         if (Test-Path -LiteralPath $iiConfigPath) {
-            $iiTransparent = (Get-Content -LiteralPath $iiConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json).appearance.transparency.enable -eq $true
+            $iiTransparent = (Get-Content -LiteralPath $iiConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json).options.appearance.transparency.enable -eq $true
         }
         if ($iiTransparent -and $iiWindow -ne [IntPtr]::Zero) {
             $iiExStyle = [Ii.Windows.ConsoleLook]::GetWindowLongW($iiWindow, -20)
@@ -229,9 +229,9 @@ if (Get-Command eza -ErrorAction SilentlyContinue) {
     }
 }
 
-$IiQsExePath = Join-Path $env:LOCALAPPDATA 'ii-windows\qs.exe'
+$IiQsExePath = Join-Path $env:LOCALAPPDATA 'Riceport\app\qs.exe'
 if (Test-Path -LiteralPath $IiQsExePath) {
-    function global:q { & $IiQsExePath -c ii @args }
+    function global:q { & $IiQsExePath -c shell @args }
 }
 
 if ($Host.Name -eq 'ConsoleHost' -and -not $global:__iiProfileBannerCleared) {

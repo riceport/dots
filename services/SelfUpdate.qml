@@ -12,16 +12,16 @@ Singleton {
     id: root
 
     readonly property string curlBin: Platform.isWindows ? "curl.exe" : "curl"
-    readonly property string repo: ""
+    readonly property string repo: "riceport/riceport"
     readonly property bool enabled: root.repo !== ""
-    readonly property string setupAssetName: "ii-windows-setup.exe"
+    readonly property string setupAssetName: "riceport-setup.exe"
     readonly property string apiOverride: Quickshell.env("IIW_SELF_UPDATE_RELEASE_JSON") || ""
     readonly property string apiUrl: root.apiOverride !== "" ? root.apiOverride
         : root.installedIsPrerelease ? `https://api.github.com/repos/${root.repo}/releases?per_page=20`
         : `https://api.github.com/repos/${root.repo}/releases/latest`
     readonly property string installedVersionOverride: Quickshell.env("IIW_SELF_UPDATE_INSTALLED_VERSION") || ""
     readonly property int recheckIntervalMs: 24 * 60 * 60 * 1000
-    readonly property var notifyIdentity: ["-a", "ii-windows", "-i", "illogical-impulse"]
+    readonly property var notifyIdentity: ["-a", "Riceport", "-i", "illogical-impulse"]
 
     property string installedVersion: root.installedVersionOverride
     readonly property bool installedIsPrerelease: root._preRank(root._parseVersion(root.installedVersion)?.pre ?? null) < 0
@@ -175,7 +175,7 @@ Singleton {
 
     function goBackToStable() {
         if (!root.canGoBackToStable) return;
-        const setup = `${Directories.installDir}/ii-windows-setup.exe`.replace(/\//g, "\\");
+        const setup = `${Directories.installDir}/riceport-setup.exe`.replace(/\//g, "\\");
         Quickshell.execDetached([setup, "--update", "--stable"]);
     }
 
@@ -206,7 +206,7 @@ Singleton {
         root.lastError = "";
         checkProc.command = [root.curlBin, "-sS", "--max-time", "10", "-w", "\nHTTP_STATUS:%{http_code}",
             "-H", "Accept: application/vnd.github+json",
-            "-H", "User-Agent: ii-windows-quickshell",
+            "-H", "User-Agent: riceport",
             root.apiUrl];
         checkProc.running = true;
     }
@@ -236,7 +236,7 @@ Singleton {
     function _updateFromNotificationAction() {
         if (root.downloading) return;
         root._updateFromNotification = true;
-        Notifications.sendDesktop(Translation.tr("ii-windows update"), Translation.tr("Downloading the update…"), [...root.notifyIdentity, "-e"]);
+        Notifications.sendDesktop(Translation.tr("Riceport update"), Translation.tr("Downloading the update…"), [...root.notifyIdentity, "-e"]);
         root.startUpdate();
     }
 
@@ -248,7 +248,7 @@ Singleton {
         if (root.setupUrl !== "") actions.push("-A", `update=${Translation.tr("Update")}`);
         if (root.htmlUrl !== "") actions.push("-A", `notes=${Translation.tr("What's new")}`);
         root._notificationId = Notifications.sendDesktop(
-            Translation.tr("ii-windows update available"),
+            Translation.tr("Riceport update available"),
             Translation.tr("%1 \"%2\" is ready to install. Nothing changes until you confirm it in the setup.").arg(root.latestVersion).arg(root.releaseName),
             actions
         ) ?? -1;
@@ -290,7 +290,7 @@ Singleton {
         if (!root.patchAvailable || root._patchNotified === root.patchLabel) return;
         root._patchNotified = root.patchLabel;
         root._patchNotificationId = Notifications.sendDesktop(
-            Translation.tr("ii-windows fix available"),
+            Translation.tr("Riceport fix available"),
             Translation.tr("A small fix for %1 is ready. Applying it restarts the shell for a moment; nothing else is reinstalled.").arg(root.installedVersion),
             [...root.notifyIdentity, "-A", `patch=${Translation.tr("Apply fix")}`]
         ) ?? -1;
@@ -312,7 +312,7 @@ Singleton {
     function _patchFailed(message) {
         root.patching = false;
         root.lastError = message;
-        Notifications.sendDesktop(Translation.tr("ii-windows fix"), message, root.notifyIdentity);
+        Notifications.sendDesktop(Translation.tr("Riceport fix"), message, root.notifyIdentity);
     }
 
     Process {
@@ -528,14 +528,14 @@ Singleton {
             root._updateFromNotification = false;
             if (exitCode !== 0) {
                 root.lastError = Translation.tr("Couldn't download the update.");
-                if (fromNotification) Notifications.sendDesktop(Translation.tr("ii-windows update"), root.lastError, root.notifyIdentity);
+                if (fromNotification) Notifications.sendDesktop(Translation.tr("Riceport update"), root.lastError, root.notifyIdentity);
                 return;
             }
             const sizeMatch = downloadCollector.text.match(/SIZE:(\d+)/);
             const downloadedSize = sizeMatch ? parseInt(sizeMatch[1], 10) : -1;
             if (root.setupSize > 0 && downloadedSize !== root.setupSize) {
                 root.lastError = Translation.tr("The downloaded file doesn't match the size GitHub reported.");
-                if (fromNotification) Notifications.sendDesktop(Translation.tr("ii-windows update"), root.lastError, root.notifyIdentity);
+                if (fromNotification) Notifications.sendDesktop(Translation.tr("Riceport update"), root.lastError, root.notifyIdentity);
                 return;
             }
             if (!/^[0-9a-f]{64}$/.test(root.setupDigest)) {
@@ -556,7 +556,7 @@ Singleton {
             const found = (hashCollector.text.match(/^[0-9a-f ]{64,95}$/im) ?? [""])[0].replace(/\s+/g, "").toLowerCase();
             if (exitCode !== 0 || found !== root.setupDigest) {
                 root.lastError = Translation.tr("The downloaded file doesn't match the checksum GitHub reported.");
-                if (hashProc.notify) Notifications.sendDesktop(Translation.tr("ii-windows update"), root.lastError, root.notifyIdentity);
+                if (hashProc.notify) Notifications.sendDesktop(Translation.tr("Riceport update"), root.lastError, root.notifyIdentity);
                 return;
             }
             Quickshell.execDetached([root.downloadDest, "--update"]);

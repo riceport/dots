@@ -47,7 +47,7 @@ function StartShell {
 }
 
 function ClearQmlCache {
-    $cache = Join-Path $env:LOCALAPPDATA 'quickshell\cache\qmlcache'
+    $cache = Join-Path $env:LOCALAPPDATA 'Riceport\cache\qmlcache'
     if (Test-Path -LiteralPath $cache) { Remove-Item -LiteralPath $cache -Recurse -Force -ErrorAction SilentlyContinue }
 }
 

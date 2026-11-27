@@ -1,5 +1,5 @@
 {
-  "userFile": "illogical-impulse/keybinds.json",
+  "userFile": "user/keybinds.json",
   "about": [
     "ii keybinds for Windows, ported from dots/.config/hypr/hyprland/keybinds.lua.",
     "Customize in %LOCALAPPDATA%\\illogical-impulse\\keybinds.json (Ctrl+Super+/ or the pencil on the cheatsheet opens a keybind editor that writes it); it is reloaded on save. With \"extends\": \"defaults\" it only lists changes: {\"base\": id, \"keys\": ...} moves a default bind, {\"base\": id, \"disabled\": true} gives its keys back to Windows, and binds without \"base\" are added. The id is the action and its argument (global:quickshell:name, dispatch:..., exec:..., ipc:target:function, key:...), plus @keys when several defaults share it. Without \"extends\" the file replaces this one, and removing a bind gives its keys back to Windows.",

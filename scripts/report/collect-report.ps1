@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $utf8 = New-Object Text.UTF8Encoding($false)
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$work = Join-Path $env:TEMP "ii-windows-report-$stamp"
+$work = Join-Path $env:TEMP "riceport-report-$stamp"
 New-Item -ItemType Directory -Force $work | Out-Null
 
 $profileName = Split-Path -Leaf $env:USERPROFILE
@@ -58,7 +58,7 @@ function CopyText([string]$source, [string]$name, [int]$head, [int]$tail) {
     [IO.File]::WriteAllText((Join-Path $work $name), $text, $utf8)
 }
 
-$runRoot = Join-Path $env:LOCALAPPDATA 'quickshell\run\by-id'
+$runRoot = Join-Path $env:LOCALAPPDATA 'Riceport\logs\by-id'
 $logs = @(Get-ChildItem -Path $runRoot -Directory -ErrorAction SilentlyContinue |
     Sort-Object CreationTime -Descending |
     ForEach-Object { Get-Item -LiteralPath (Join-Path $_.FullName 'log.log') -ErrorAction SilentlyContinue } |
@@ -71,16 +71,16 @@ foreach ($log in $logs) {
     CopyText $log.FullName $label 500 50000
 }
 
-$install = Join-Path $env:LOCALAPPDATA 'ii-windows'
+$install = Join-Path $env:LOCALAPPDATA 'Riceport\app'
 CopyText (Join-Path $install 'setup.log') 'setup-log.txt' 200 3000
 
 if ($IncludeDump) {
-    $dump = Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'quickshell') -Recurse -Filter '*.dmp' -ErrorAction SilentlyContinue |
+    $dump = Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Riceport\logs') -Recurse -Filter '*.dmp' -ErrorAction SilentlyContinue |
         Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-7) } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($dump) { Copy-Item -LiteralPath $dump.FullName (Join-Path $work ('crash-' + $dump.Name)) }
 }
 
-$crashes = @(Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'quickshell\cache\crashes') -Recurse -Filter 'report.txt' -ErrorAction SilentlyContinue |
+$crashes = @(Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Riceport\logs\crashes') -Recurse -Filter 'report.txt' -ErrorAction SilentlyContinue |
     Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-7) } | Sort-Object LastWriteTime -Descending)
 if ($crashes.Count -gt 0) { CopyText $crashes[0].FullName 'crash-report.txt' 400 400 }
 
@@ -93,7 +93,7 @@ if ($faults.Count -gt 0) {
 
 $info = New-Object Collections.Generic.List[string]
 if (-not $Version -and (Test-Path (Join-Path $install 'VERSION'))) { $Version = (Get-Content (Join-Path $install 'VERSION') -Raw).Trim() }
-$info.Add("ii-windows: $Version")
+$info.Add("Riceport: $Version")
 $qsw = Join-Path $install 'qsw.exe'
 if (Test-Path $qsw) {
     $rev = Select-String -LiteralPath $qsw -Pattern 'revision [0-9a-f]{7}' -List | Select-Object -First 1
@@ -159,11 +159,11 @@ $info.Add("windows error events for ii in the last 7 days: " + $faults.Count)
 $reports = $null
 $documents = [Environment]::GetFolderPath('MyDocuments')
 if ($documents -and (Test-Path $documents)) {
-    $reports = Join-Path $documents 'ii-windows\reports'
+    $reports = Join-Path $documents 'Riceport\reports'
     New-Item -ItemType Directory -Force -Path $reports -ErrorAction SilentlyContinue | Out-Null
 }
 if (-not $reports -or -not (Test-Path $reports)) { $reports = $env:TEMP }
-$zip = Join-Path $reports "ii-windows-report-$stamp.zip"
+$zip = Join-Path $reports "riceport-report-$stamp.zip"
 Compress-Archive -Path (Join-Path $work '*') -DestinationPath $zip -Force
 Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 if (-not (Test-Path $zip)) {

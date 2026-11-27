@@ -160,14 +160,14 @@ ContentPage {
                 materialIcon: "desktop_windows"
                 mainText: Translation.tr("ii for Windows")
                 onClicked: {
-                    Qt.openUrlExternally("https://github.com/nunreasonable/dots-hyprland/tree/ii-windows")
+                    Qt.openUrlExternally("https://github.com/riceport/dots")
                 }
             }
             RippleButtonWithIcon {
                 materialIcon: "deployed_code"
                 mainText: Translation.tr("Quickshell for Windows")
                 onClicked: {
-                    Qt.openUrlExternally("https://github.com/nunreasonable/quickshell/tree/windows")
+                    Qt.openUrlExternally("https://github.com/riceport/quickshell")
                 }
             }
 

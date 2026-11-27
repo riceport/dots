@@ -61,7 +61,7 @@ Item {
             { id: "global:windows", name: Translation.tr("Windows"), icon: "select_window", container: c.colSecondaryContainer, onContainer: c.colOnSecondaryContainer, accent: c.colSecondary, onAccent: c.colOnSecondary },
             { id: "global:desktop", name: Translation.tr("Desktop"), icon: "desktop_windows", container: c.colTertiaryContainer, onContainer: c.colOnTertiaryContainer, accent: c.colTertiary, onAccent: c.colOnTertiary },
             { id: "global:appearance", name: Translation.tr("Appearance"), icon: "palette", container: mix(c.colPrimaryContainer, c.colTertiaryContainer), onContainer: mix(c.colOnPrimaryContainer, c.colOnTertiaryContainer), accent: mix(c.colPrimary, c.colTertiary), onAccent: mix(c.colOnPrimary, c.colOnTertiary) },
-            { id: "global:iiwindows", name: "ii-windows", icon: "deployed_code", container: mix(c.colSecondaryContainer, c.colTertiaryContainer), onContainer: mix(c.colOnSecondaryContainer, c.colOnTertiaryContainer), accent: mix(c.colSecondary, c.colTertiary), onAccent: mix(c.colOnSecondary, c.colOnTertiary) }
+            { id: "global:iiwindows", name: "Riceport", icon: "deployed_code", container: mix(c.colSecondaryContainer, c.colTertiaryContainer), onContainer: mix(c.colOnSecondaryContainer, c.colOnTertiaryContainer), accent: mix(c.colSecondary, c.colTertiary), onAccent: mix(c.colOnSecondary, c.colOnTertiary) }
         ];
         return root.globalMode ? global : environment;
     }

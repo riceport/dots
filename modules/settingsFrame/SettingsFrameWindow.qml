@@ -83,7 +83,7 @@ FloatingWindow {
     }
 
     visible: true
-    title: "illogical-impulse Settings"
+    title: "Riceport Settings"
     readonly property real screenWidth: root.screen?.width ?? 1920
     readonly property real screenHeight: root.screen?.height ?? 1080
     readonly property real fitWidth: Math.min(1320, root.screenWidth - 80)
@@ -287,7 +287,7 @@ FloatingWindow {
                                 Layout.fillWidth: true
                                 Layout.minimumWidth: 0
                                 elide: Text.ElideRight
-                                text: "ii-windows"
+                                text: "Riceport"
                                 font.pixelSize: Appearance.font.pixelSize.smaller
                                 color: Appearance.colors.colSubtext
                             }

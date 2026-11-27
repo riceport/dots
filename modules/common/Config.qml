@@ -7,7 +7,8 @@ import qs.modules.common.functions
 
 Singleton {
     id: root
-    property string filePath: Directories.shellConfigPath
+    property bool globalLoaded: !Directories.riceport
+    property string filePath: root.globalLoaded ? Directories.shellConfigPath : ""
     property alias options: configOptionsJsonAdapter
     property bool ready: false
     property int readWriteDelay: 50 // milliseconds
@@ -58,6 +59,10 @@ Singleton {
         repeat: false
         onTriggered: {
             configFileView.writeAdapter()
+            if (Directories.riceport) {
+                configFileView.waitForJob()
+                root.writeGlobal(root.activeEnvironment || configOptionsJsonAdapter.appearance.visualStyle, null)
+            }
         }
     }
 
@@ -67,7 +72,101 @@ Singleton {
     property bool switchingEnvironment: false
 
     function environmentFilePath(environment) {
+        if (Directories.riceport)
+            return Directories.riceConfigPath(environment);
         return `${Directories.shellConfig}/config.${environment}.json`;
+    }
+
+    function globalOptions(options) {
+        const result = {};
+        for (const path of EnvironmentKeys.globalPaths) {
+            const value = root.readPath(options, path);
+            if (value !== undefined)
+                root.writePath(result, path, value);
+        }
+        return result;
+    }
+
+    function readGlobal() {
+        globalReader.path = "";
+        globalReader.path = Directories.globalConfigPath;
+        const text = globalReader.text() ?? "";
+        if (text.trim() === "")
+            return null;
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            console.warn("[Config] Ignoring unreadable", Directories.globalConfigPath, e);
+            return null;
+        }
+    }
+
+    function writeGlobal(environment, options) {
+        if (!Directories.riceport)
+            return;
+        let shared = options;
+        if (shared === null) {
+            try {
+                shared = root.globalOptions(JSON.parse(configFileView.text()));
+            } catch (e) {
+                return;
+            }
+        }
+        globalWriter.path = Directories.globalConfigPath;
+        globalWriter.setText(JSON.stringify({ activeRice: environment, options: shared }, null, 2));
+        globalWriter.waitForJob();
+    }
+
+    function applyGlobalFile() {
+        const global = root.readGlobal();
+        if (!global || !global.options)
+            return;
+        let current;
+        try {
+            current = JSON.parse(configFileView.text());
+        } catch (e) {
+            return;
+        }
+        const before = JSON.stringify(current);
+        for (const path of EnvironmentKeys.globalPaths) {
+            const value = root.readPath(global.options, path);
+            if (value !== undefined)
+                root.writePath(current, path, value);
+        }
+        if (JSON.stringify(current) === before)
+            return;
+        fileWriteTimer.stop();
+        configFileView.setText(JSON.stringify(current, null, 2));
+        configFileView.waitForJob();
+        configFileView.reload();
+    }
+
+    function switchRice(from, target) {
+        root.switchingEnvironment = true;
+        fileWriteTimer.stop();
+        fileReloadTimer.stop();
+        configFileView.writeAdapter();
+        configFileView.waitForJob();
+        const current = JSON.parse(configFileView.text());
+
+        const leaving = JSON.parse(JSON.stringify(current));
+        root.writePath(leaving, "appearance.visualStyle", from);
+        root.writeEnvironment(from, leaving);
+
+        const saved = root.readEnvironment(target);
+        const next = saved ? root.mergeInto(root.defaultOptions(), saved) : root.freshOptions(current, target);
+        const shared = root.readPath(current, "windowsPort.sharedWallpaper") ? ["background.wallpaperPath", "background.thumbnailPath"] : [];
+        for (const path of EnvironmentKeys.globalPaths.concat(shared)) {
+            const value = root.readPath(current, path);
+            if (value !== undefined)
+                root.writePath(next, path, value);
+        }
+        root.writePath(next, "appearance.visualStyle", target);
+        root.writeEnvironment(target, next);
+        root.writeGlobal(target, root.globalOptions(current));
+        root.activeEnvironment = target;
+        Directories.activeRice = target;
+        Qt.callLater(() => root.switchingEnvironment = false);
     }
 
     function readPath(object, path) {
@@ -139,8 +238,12 @@ Singleton {
             root.activeEnvironment = style;
             return;
         }
-        if (style !== root.activeEnvironment)
-            root.switchEnvironment(root.activeEnvironment, style);
+        if (style !== root.activeEnvironment) {
+            if (Directories.riceport)
+                root.switchRice(root.activeEnvironment, style);
+            else
+                root.switchEnvironment(root.activeEnvironment, style);
+        }
     }
 
     function switchEnvironment(from, target) {
@@ -189,6 +292,8 @@ Singleton {
     }
 
     function migrateToEnvironments() {
+        if (Directories.riceport)
+            return;
         const style = configOptionsJsonAdapter.appearance.visualStyle;
         if (style === "end4pc" || root.readEnvironment(style) || root.readEnvironment("end4pc"))
             return;
@@ -218,7 +323,7 @@ Singleton {
     Component {
         id: defaultsViewComponent
         FileView {
-            path: `${Directories.shellConfig}/config.defaults.json`
+            path: Directories.configDefaultsPath
             preload: false
             printErrors: false
             blockWrites: true
@@ -239,6 +344,27 @@ Singleton {
     }
 
     FileView {
+        id: globalReader
+        blockAllReads: true
+        printErrors: false
+    }
+
+    FileView {
+        id: globalWriter
+        preload: false
+        blockWrites: true
+    }
+
+    Component.onCompleted: {
+        if (!Directories.riceport)
+            return;
+        const global = root.readGlobal();
+        if (global && typeof global.activeRice === "string" && global.activeRice !== "")
+            Directories.activeRice = global.activeRice;
+        root.globalLoaded = true;
+    }
+
+    FileView {
         id: configFileView
         path: root.filePath
         watchChanges: true
@@ -249,7 +375,10 @@ Singleton {
             root.ready = true;
             if (root.activeEnvironment === "") {
                 root.activeEnvironment = configOptionsJsonAdapter.appearance.visualStyle;
-                Qt.callLater(root.migrateToEnvironments);
+                if (Directories.riceport)
+                    Qt.callLater(root.applyGlobalFile);
+                else
+                    Qt.callLater(root.migrateToEnvironments);
             }
         }
         onLoadFailed: error => {

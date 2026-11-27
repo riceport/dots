@@ -561,7 +561,7 @@ QtObject {
             ]
         },
         {
-            page: "global:iiwindows", title: Translation.tr("ii-windows"), icon: "deployed_code", when: "windows", cards: [
+            page: "global:iiwindows", title: Translation.tr("Riceport"), icon: "deployed_code", when: "windows", cards: [
                 { type: "toggle", w: 2, key: "windows:Keep settings open", title: Translation.tr("Keep settings open when clicking outside"), icon: "push_pin", kw: "settings keep open click outside" },
                 { type: "toggle", w: 2, key: "windows:Brightness OSD outside", title: Translation.tr("Brightness indicator for changes made outside ii"), icon: "brightness_medium", kw: "osd brightness indicator outside fn keys" },
                 { type: "toggle", w: 2, key: "windows:Pause video wallpaper", title: Translation.tr("Pause the live wallpaper when covered"), icon: "pause_circle", kw: "live video wallpaper pause covered window" },
@@ -573,7 +573,7 @@ QtObject {
                 { type: "toggle", w: 2, key: "windows:Cheatsheet hide elements", title: Translation.tr("Remove the Elements tab from the cheatsheet"), icon: "science", kw: "cheatsheet elements periodic table hide" },
                 { type: "text", w: 2, key: "windows:Wpp folder", title: Translation.tr("Wpp folder"), icon: "folder", kw: "wpp wallpaper folder" },
                 { type: "text", w: 2, key: "windows:Wpp spicy folder", title: Translation.tr("Wpp (Spicy) folder"), icon: "folder_special", kw: "wpp spicy wallpaper folder" },
-                { type: "embed", h: 2, key: "windows:Updates panel", embed: "WindowsUpdatesPanel.qml", title: Translation.tr("ii-windows updates"), icon: "update", kw: "update updates version preview stable patch fix self update ii-windows" },
+                { type: "embed", h: 2, key: "windows:Updates panel", embed: "WindowsUpdatesPanel.qml", title: Translation.tr("Riceport updates"), icon: "update", kw: "update updates version preview stable patch fix self update riceport" },
                 { type: "embed", h: 2, key: "windows:Report panel", embed: "WindowsReportPanel.qml", title: Translation.tr("Report a problem"), icon: "bug_report", kw: "report problem bug issue logs crash dump github" }
             ]
         },
