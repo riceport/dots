@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/riceport/riceport/main/assets/riceport-tile-black.svg" alt="Riceport" width="110">
+</p>
+
 # Riceport dots
 
 The shell of [Riceport](https://github.com/riceport/riceport): end-4's [illogical-impulse](https://github.com/end-4/dots-hyprland) (ii) and pctrade's [end4-pC](https://github.com/pctrade/end4-pC), ported to Windows 10 and 11 on [Riceport's Quickshell](https://github.com/riceport/quickshell).
