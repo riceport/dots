@@ -154,7 +154,7 @@ Singleton {
         root.writeEnvironment(from, leaving);
 
         const saved = root.readEnvironment(target);
-        const next = saved ? root.mergeInto(root.defaultOptions(), saved) : root.freshOptions(current, target);
+        const next = root.mergeInto(root.riceDefaults(target), saved ?? {});
         const shared = root.readPath(current, "windowsPort.sharedWallpaper") ? ["background.wallpaperPath", "background.thumbnailPath"] : [];
         for (const path of EnvironmentKeys.globalPaths.concat(shared)) {
             const value = root.readPath(current, path);
@@ -208,6 +208,53 @@ Singleton {
         const defaults = JSON.parse(view.text());
         view.destroy();
         return defaults;
+    }
+
+    function riceDefaults(environment) {
+        const next = root.defaultOptions();
+        next.appearance.visualStyle = environment;
+        if (environment === "end4pc") {
+            next.background.parallax.enableSidebar = true;
+            next.background.parallax.enableWorkspace = true;
+            next.background.parallax.workspaceZoom = 1;
+            next.background.widgets.resources.x = 400;
+            next.background.widgets.userCard.sizeMode = "1x2";
+            next.dock.iconSize = 33;
+            next.dock.showMedia = true;
+            next.interactions.scrolling.fasterTouchpadScroll = true;
+            next.interactions.scrolling.mouseScrollFactor = 100;
+            next.interactions.scrolling.touchpadScrollFactor = 1;
+            next.interactions.scrolling.touchpadSensitivity = 3.5;
+            next.interactions.scrolling.wheelScrollAmount = 100;
+            next.search.prefix.symbols = ".";
+            next.sidebar.media.enable = true;
+            next.sidebar.media.showLyrics = true;
+            next.custom.distroIcon = "google-gemini-symbolic";
+        }
+        return next;
+    }
+
+    function seedRiceConfig() {
+        const next = root.riceDefaults(Directories.activeRice);
+        const global = root.readGlobal();
+        if (global?.options)
+            root.mergeInto(next, root.globalOptions(global.options));
+        fileWriteTimer.stop();
+        fileReloadTimer.stop();
+        configFileView.setText(JSON.stringify(next, null, 2));
+        configFileView.waitForJob();
+        configFileView.reload();
+    }
+
+    function isRiceSelector(text) {
+        try {
+            const saved = JSON.parse(text);
+            return Object.keys(saved).length === 1
+                && Object.keys(saved.appearance ?? {}).length === 1
+                && saved.appearance.visualStyle === Directories.activeRice;
+        } catch (e) {
+            return false;
+        }
     }
 
     function readEnvironment(environment) {
@@ -372,6 +419,10 @@ Singleton {
         onFileChanged: fileReloadTimer.restart()
         onAdapterUpdated: fileWriteTimer.restart()
         onLoaded: {
+            if (!root.ready && Directories.riceport && root.isRiceSelector(configFileView.text())) {
+                Qt.callLater(root.seedRiceConfig);
+                return;
+            }
             root.ready = true;
             if (root.activeEnvironment === "") {
                 root.activeEnvironment = configOptionsJsonAdapter.appearance.visualStyle;
@@ -383,7 +434,10 @@ Singleton {
         }
         onLoadFailed: error => {
             if (error == FileViewError.FileNotFound) {
-                writeAdapter();
+                if (Directories.riceport)
+                    Qt.callLater(root.seedRiceConfig);
+                else
+                    writeAdapter();
             }
         }
 
