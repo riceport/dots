@@ -420,6 +420,8 @@ Singleton {
         onLoaded: {
             try {
                 const data = JSON.parse(cacheFileView.text());
+                if (!(data.setupUrl ?? "").startsWith(root.setupUrlPrefix))
+                    throw new Error("cached release is from another repository");
                 root.latestVersion = data.latestVersion ?? "";
                 root.releaseName = data.releaseName ?? "";
                 root.htmlUrl = data.htmlUrl ?? "";
