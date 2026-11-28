@@ -94,6 +94,14 @@ QtObject {
         "windows:Konachan spicy": { type: "switch", get: () => Config.options.background.konachanSpicy && SpicyStuff.allowed, set: v => { if (SpicyStuff.allowed) Config.options.background.konachanSpicy = v; } },
         "windows:Konachan only yuri": { type: "switch", get: () => Config.options.background.konachanOnlyYuri, set: v => { Config.options.background.konachanOnlyYuri = v; } },
         "windows:Konachan extra tags": { type: "text", get: () => Config.options.background.konachanExtraTags, set: v => { Config.options.background.konachanExtraTags = v; } },
+        "windows:Terminal theme": {
+            type: "switch",
+            get: () => WindowsTerminalTheme.choice !== "own",
+            set: v => {
+                if (v !== (WindowsTerminalTheme.choice !== "own"))
+                    WindowsTerminalTheme.choose(v);
+            }
+        },
         "windows:Native taskbar": { type: "switch", get: () => Config.options.windowsPort.nativeTaskbar, set: v => { Config.options.windowsPort.nativeTaskbar = v; } },
         "windows:Taskbar hover only": { type: "switch", get: () => Config.options.windowsPort.taskbarHoverOnly, set: v => { Config.options.windowsPort.taskbarHoverOnly = v; } },
         "windows:Touchpad swipe": { type: "switch", get: () => Config.options.windowsPort.touchpadSwipe, set: v => { Config.options.windowsPort.touchpadSwipe = v; } },
@@ -518,6 +526,7 @@ QtObject {
         },
         {
             page: "global:appearance", title: Translation.tr("Appearance"), icon: "palette", when: "windows", cards: [
+                { type: "toggle", w: 2, key: "windows:Terminal theme", title: Translation.tr("Use your environment's terminal"), icon: "terminal", kw: "terminal colors theme prompt windows terminal powershell" },
                 { type: "toggle", w: 2, key: "windows:Extra background tint", title: Translation.tr("Extra background tint"), icon: "format_color_fill", kw: "appearance background tint accent panels" },
                 { type: "select", w: 2, key: "windows:UI background", title: Translation.tr("UI background"), icon: "contrast", kw: "appearance ui background oled black themed" },
                 { type: "toggle", w: 2, key: "windows:Automatic transparency", title: Translation.tr("Auto transparency"), icon: "auto_awesome", kw: "appearance transparency automatic wallpaper" },

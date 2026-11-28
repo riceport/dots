@@ -660,6 +660,7 @@ JsonAdapter {
     }
 
     property JsonObject windowsPort: JsonObject {
+        property string terminalThemeChoice: "ask"
         property int pinsVersion: 0
         property bool sharedWallpaper: false
         property bool taskbarHoverOnly: true

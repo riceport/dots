@@ -48,6 +48,11 @@ ShellRoot {
         }
     }
 
+    LazyLoader {
+        active: Platform.isWindows && WindowsTerminalTheme.promptLoaded
+        component: TerminalThemePrompt {}
+    }
+
     Timer {
         running: Platform.isWindows && PanelLoaderQueue.drained
         interval: 20000

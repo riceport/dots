@@ -1,0 +1,9 @@
+{
+  "environments": {
+    "ii": "end4",
+    "end4pc": "end4"
+  },
+  "terminals": {
+    "end4": { "name": "end-4" }
+  }
+}

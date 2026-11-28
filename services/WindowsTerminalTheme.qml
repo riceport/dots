@@ -6,15 +6,72 @@ import qs.modules.common.functions
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 
 Singleton {
     id: root
 
     function load() {}
 
-    readonly property bool _enabled: Platform.isWindows && Config.ready
-        && Config.options.appearance.wallpaperTheming.enableTerminal
+    readonly property bool _managesChoice: Platform.isWindows && Directories.riceport
+    readonly property string choice: Config.options.windowsPort.terminalThemeChoice
+    readonly property var _terminals: {
+        try {
+            return JSON.parse(terminalsFileView.text());
+        } catch (e) {
+            return {};
+        }
+    }
+    readonly property string terminal: root._terminals.environments?.[Config.options.appearance.visualStyle] ?? ""
+    readonly property string terminalName: root._terminals.terminals?.[root.terminal]?.name ?? ""
+
+    FileView {
+        id: terminalsFileView
+        path: Platform.isWindows ? Quickshell.shellPath("defaults/windows/terminal/terminals.json") : ""
+        blockLoading: true
+    }
+
+    readonly property bool _canApplyTheme: Platform.isWindows && Config.ready && root.terminal === "end4"
         && Config.options.appearance.wallpaperTheming.enableAppsAndShell
+        && Config.options.appearance.wallpaperTheming.enableTerminal
+    readonly property bool _terminalOpen: root._managesChoice && root._canApplyTheme && root.choice === "ask"
+        && ToplevelManager.toplevels.values.some(window => root._isWindowsTerminal(window.appId))
+    property bool _previewing: false
+    readonly property bool promptVisible: root._armed && root._previewing && root._canApplyTheme && root.choice === "ask"
+    readonly property bool promptLoaded: root.promptVisible || promptLinger.running
+
+    onPromptVisibleChanged: {
+        if (!root.promptVisible)
+            promptLinger.restart();
+    }
+
+    Timer {
+        id: promptLinger
+        interval: 1000
+    }
+    readonly property bool _enabled: root._canApplyTheme
+        && (!root._managesChoice || root.choice === "environment" || (root.choice === "ask" && root._previewing))
+
+    function _isWindowsTerminal(appId) {
+        const id = appId.toLowerCase();
+        return id === "windowsterminal" || id === "windowsterminal.exe" || id === "windows terminal"
+            || /^microsoft[.]windowsterminal(preview|canary)?_8wekyb3d8bbwe!app$/.test(id);
+    }
+
+    function choose(useEnvironment) {
+        Config.options.windowsPort.terminalThemeChoice = useEnvironment ? "environment" : "own";
+    }
+
+    on_TerminalOpenChanged: {
+        if (root._terminalOpen)
+            root._previewing = true;
+    }
+    on_PreviewingChanged: root.regenerate()
+    onChoiceChanged: {
+        if (root.choice !== "ask")
+            root._previewing = false;
+        root.regenerate();
+    }
     readonly property bool _forceDark: Config.ready
         && Config.options.appearance.wallpaperTheming.terminalGenerationProps.forceDarkMode
     readonly property bool _needsDarkMaterial: root._forceDark && !Appearance.m3colors.darkmode
@@ -43,7 +100,8 @@ Singleton {
     }
 
     function regenerate() {
-        if (!root._armed) return;
+        if (!root._armed || removeOutputsProc.running) return;
+        if (root._managesChoice && root.choice === "ask" && !root._previewing) return;
         if (!root._enabled) {
             root._removeOutputs();
             return;
@@ -491,11 +549,16 @@ Singleton {
             + `Remove-Item -LiteralPath '${String(Directories.windowsTerminalFragmentPath).replace(/'/g, "''")}' -Force -ErrorAction SilentlyContinue; `
             + `Remove-Item -LiteralPath '${String(Directories.windowsTerminalOhMyPoshPath).replace(/'/g, "''")}' -Force -ErrorAction SilentlyContinue; `
             + `Remove-Item -LiteralPath '${String(Directories.windowsTerminalOhMyPoshPlainPath).replace(/'/g, "''")}' -Force -ErrorAction SilentlyContinue`];
-        removeOutputsProc.running = false;
         removeOutputsProc.running = true;
-        root._nudgeWindowsTerminal();
     }
-    Process { id: removeOutputsProc }
+    Process {
+        id: removeOutputsProc
+        onExited: {
+            root._nudgeWindowsTerminal();
+            if (root._enabled)
+                root.regenerate();
+        }
+    }
 
     function _nudgeWindowsTerminal() {
         if (!Platform.isWindows) return;
