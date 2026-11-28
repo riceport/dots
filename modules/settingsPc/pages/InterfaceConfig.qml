@@ -1016,13 +1016,13 @@ ContentPage {
             GroupedList {
                 ConfigSwitch {
                     buttonIcon: "dock_to_bottom"
-                    text: Translation.tr("Use the Windows taskbar instead of ii's bar")
+                    text: Translation.tr("Use the Windows taskbar instead of Riceport's bar")
                     checked: Config.options.windowsPort.nativeTaskbar
                     onCheckedChanged: {
                         Config.options.windowsPort.nativeTaskbar = checked;
                     }
                     W.StyledToolTip {
-                        text: Translation.tr("Hides ii's bar and brings back the normal Windows taskbar. Desktop widgets, sidebars, search and shortcuts stay as they are. Ctrl+Super+P switches it")
+                        text: Translation.tr("Hides Riceport's bar and brings back the normal Windows taskbar. Desktop widgets, sidebars, search and shortcuts stay as they are. Ctrl+Super+P switches it")
                     }
                 }
                 ConfigSwitch {
@@ -1034,7 +1034,7 @@ ContentPage {
                         Config.options.windowsPort.taskbarHoverOnly = checked;
                     }
                     W.StyledToolTip {
-                        text: Translation.tr("Keeps Windows from bringing the taskbar up when an app flashes or nothing else is focused.\nTurns on the taskbar's auto-hide while enabled. Turn it off to keep the taskbar on screen together with ii's bar.")
+                        text: Translation.tr("Keeps Windows from bringing the taskbar up when an app flashes or nothing else is focused.\nTurns on the taskbar's auto-hide while enabled. Turn it off to keep the taskbar on screen together with Riceport's bar.")
                     }
                 }
             }
@@ -1055,7 +1055,7 @@ ContentPage {
                         Config.options.windowsPort.touchpadSwipe = checked;
                     }
                     W.StyledToolTip {
-                        text: Translation.tr("Swipe sideways to slide between workspaces, up or down for the overview.\nTakes the place of the four finger Windows gestures while ii runs.")
+                        text: Translation.tr("Swipe sideways to slide between workspaces, up or down for the overview.\nTakes the place of the four finger Windows gestures while Riceport runs.")
                     }
                 }
 
@@ -1067,7 +1067,7 @@ ContentPage {
                         Config.options.windowsPort.touchpadMove = checked;
                     }
                     W.StyledToolTip {
-                        text: Translation.tr("Moves the focused window; with tiling on, it moves the tile in that direction.\nTakes the place of the three finger Windows swipes while ii runs.")
+                        text: Translation.tr("Moves the focused window; with tiling on, it moves the tile in that direction.\nTakes the place of the three finger Windows swipes while Riceport runs.")
                     }
                 }
 
@@ -1630,7 +1630,7 @@ ContentPage {
                 }
                 ConfigSwitch {
                     buttonIcon: "brightness_6"
-                    text: Translation.tr("Show the brightness indicator for changes made outside ii")
+                    text: Translation.tr("Show the brightness indicator for changes made outside Riceport")
                     checked: Config.options.osd.showBrightnessOutsideChanges
                     onCheckedChanged: {
                         Config.options.osd.showBrightnessOutsideChanges = checked;
@@ -2263,7 +2263,7 @@ ContentPage {
                 wrapMode: Text.Wrap
                 font.pixelSize: Appearance.font.pixelSize.smaller
                 color: Appearance.colors.colSubtext
-                text: Translation.tr("Google Calendar: Settings → your calendar → Integrate calendar → Secret address in iCal format. Outlook: Settings → Calendar → Shared calendars → Publish a calendar → ICS link. Anyone with the link can read the calendar, so ii keeps it in Windows Credential Manager.")
+                text: Translation.tr("Google Calendar: Settings → your calendar → Integrate calendar → Secret address in iCal format. Outlook: Settings → Calendar → Shared calendars → Publish a calendar → ICS link. Anyone with the link can read the calendar, so Riceport keeps it in Windows Credential Manager.")
             }
 
             W.RippleButton {

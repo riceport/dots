@@ -373,9 +373,9 @@ QtObject {
     readonly property var heroes: [
         { id: "hero:tiling", type: "toggle", w: 2, searchable: true, key: "windows:Tiling", title: Translation.tr("Windows tiling"), icon: "grid_view", section: "global:windows", kw: "tiling tile windows" },
         { id: "hero:layout", type: "select", w: 2, searchable: true, key: "windows:Tiling Layout", title: Translation.tr("Tiling Layout"), icon: "responsive_layout", section: "global:windows", kw: "layout dwindle master scrolling" },
-        { id: "hero:taskbar", type: "toggle", w: 2, searchable: true, key: "windows:Native taskbar", title: Translation.tr("Use the Windows taskbar instead of ii's bar"), icon: "call_to_action", section: "global:desktop", kw: "windows taskbar native" },
+        { id: "hero:taskbar", type: "toggle", w: 2, searchable: true, key: "windows:Native taskbar", title: Translation.tr("Use the Windows taskbar instead of Riceport's bar"), icon: "call_to_action", section: "global:desktop", kw: "windows taskbar native" },
         { id: "hero:behindIcons", type: "toggle", w: 2, searchable: true, key: "windows:Background behind icons", title: Translation.tr("Put the background behind the desktop icons"), icon: "layers", section: "global:desktop", kw: "desktop icons background behind" },
-        { id: "hero:ownWallpaper", type: "toggle", w: 2, searchable: true, when: "winbehindicons", key: "windows:Draw own wallpaper", title: Translation.tr("Draw ii's own wallpaper"), icon: "wallpaper", section: "global:desktop", kw: "own wallpaper blur centered transitions" },
+        { id: "hero:ownWallpaper", type: "toggle", w: 2, searchable: true, when: "winbehindicons", key: "windows:Draw own wallpaper", title: Translation.tr("Draw Riceport's own wallpaper"), icon: "wallpaper", section: "global:desktop", kw: "own wallpaper blur centered transitions" },
         { id: "hero:swipe", type: "toggle", w: 2, searchable: true, key: "windows:Touchpad swipe", title: Translation.tr("Four fingers switch workspaces"), icon: "swipe", section: "global:windows", kw: "touchpad swipe workspaces gesture" },
         { id: "hero:borders", type: "select", w: 2, searchable: true, when: "windwm", key: "windows:Window borders", title: Translation.tr("Window borders"), icon: "border_outer", section: "global:windows", kw: "window borders" },
         { id: "hero:animations", type: "toggle", w: 2, searchable: true, key: "windows:Panel animations", title: Translation.tr("Animate panels when they open and close"), icon: "side_navigation", section: "global:appearance", kw: "panel animations" }
@@ -392,7 +392,7 @@ QtObject {
                 { type: "toggle", w: 2, key: "windows:Background behind icons", title: Translation.tr("Put the background behind the desktop icons"), icon: "layers", kw: "desktop icons background behind wallpaper widgets show desktop" },
                 { type: "toggle", w: 2, key: "windows:Shared wallpaper", title: Translation.tr("Same wallpaper in every environment"), icon: "wallpaper_slideshow", kw: "same shared wallpaper every all environments ii end4-pc" },
                 { type: "toggle", w: 2, key: "windows:Wallpaper per desktop", title: Translation.tr("A different wallpaper for each desktop"), icon: "view_carousel", kw: "wallpaper per desktop virtual desktops different each" },
-                { type: "toggle", w: 2, when: "winbehindicons", key: "windows:Draw own wallpaper", title: Translation.tr("Draw ii's own wallpaper"), icon: "wallpaper", kw: "own wallpaper draw blur centered transitions parallax effects native windows" }
+                { type: "toggle", w: 2, when: "winbehindicons", key: "windows:Draw own wallpaper", title: Translation.tr("Draw Riceport's own wallpaper"), icon: "wallpaper", kw: "own wallpaper draw blur centered transitions parallax effects native windows" }
             ]
         },
         {
@@ -410,7 +410,7 @@ QtObject {
         },
         {
             page: "global:windows", title: Translation.tr("Taskbar & touchpad"), icon: "swipe", when: "windows", cards: [
-                { type: "toggle", w: 2, key: "windows:Native taskbar", title: Translation.tr("Use the Windows taskbar instead of ii's bar"), icon: "call_to_action", kw: "windows taskbar native bar" },
+                { type: "toggle", w: 2, key: "windows:Native taskbar", title: Translation.tr("Use the Windows taskbar instead of Riceport's bar"), icon: "call_to_action", kw: "windows taskbar native bar" },
                 { type: "toggle", w: 2, key: "windows:Taskbar hover only", title: Translation.tr("Show only when the cursor touches its screen edge"), icon: "vertical_align_bottom", kw: "taskbar hover edge auto hide" },
                 { type: "toggle", w: 2, key: "windows:Touchpad swipe", title: Translation.tr("Four fingers switch workspaces"), icon: "swipe", kw: "touchpad four fingers swipe workspaces overview gesture" },
                 { type: "toggle", w: 2, key: "windows:Touchpad move", title: Translation.tr("Three fingers move the window"), icon: "pan_tool", kw: "touchpad three fingers move window pinch fullscreen gesture" },
@@ -572,7 +572,7 @@ QtObject {
         {
             page: "global:iiwindows", title: Translation.tr("Riceport"), icon: "deployed_code", when: "windows", cards: [
                 { type: "toggle", w: 2, key: "windows:Keep settings open", title: Translation.tr("Keep settings open when clicking outside"), icon: "push_pin", kw: "settings keep open click outside" },
-                { type: "toggle", w: 2, key: "windows:Brightness OSD outside", title: Translation.tr("Brightness indicator for changes made outside ii"), icon: "brightness_medium", kw: "osd brightness indicator outside fn keys" },
+                { type: "toggle", w: 2, key: "windows:Brightness OSD outside", title: Translation.tr("Brightness indicator for changes made outside Riceport"), icon: "brightness_medium", kw: "osd brightness indicator outside fn keys" },
                 { type: "toggle", w: 2, key: "windows:Pause video wallpaper", title: Translation.tr("Pause the live wallpaper when covered"), icon: "pause_circle", kw: "live video wallpaper pause covered window" },
                 { type: "toggle", w: 2, key: "windows:Lock pinned apps", title: Translation.tr("Lock the order of pinned apps"), icon: "lock", kw: "dock pinned apps order lock" },
                 { type: "toggle", w: 2, key: "windows:Calendar events", title: Translation.tr("Show calendar events"), icon: "event", kw: "calendar events outlook" },

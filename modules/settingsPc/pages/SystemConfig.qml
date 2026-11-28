@@ -1036,7 +1036,7 @@ ContentPage {
                     ConfigSwitch {
                         Layout.bottomMargin: 0
                         buttonIcon: "power_settings_new"
-                        text: Translation.tr("Start ii when you sign in")
+                        text: Translation.tr("Start Riceport when you sign in")
                         checked: WindowsNative.autostart?.selfStartupEnabled ?? false
                         onCheckedChanged: {
                             const autostart = WindowsNative.autostart;
@@ -1049,7 +1049,7 @@ ContentPage {
                     ConfigSelectionArray {
                         Layout.fillWidth: true
                         visible: WindowsNative.autostart?.selfStartupEnabled ?? false
-                        text: Translation.tr("How ii starts")
+                        text: Translation.tr("How Riceport starts")
                         icon: "rocket_launch"
                         currentValue: WindowsNative.autostart?.selfStartupMethod || "task"
                         onSelected: newValue => {
@@ -1069,7 +1069,7 @@ ContentPage {
                 Layout.fillWidth: true
                 Layout.topMargin: 4
                 visible: WindowsNative.autostart?.selfStartupEnabled ?? false
-                text: Translation.tr("The scheduled task starts ii a second or two after you sign in; the startup registry entry waits for Windows' startup delay, about 15 seconds. Task Manager's Startup tab doesn't list scheduled tasks, so turn the task off here.")
+                text: Translation.tr("The scheduled task starts Riceport a second or two after you sign in; the startup registry entry waits for Windows' startup delay, about 15 seconds. Task Manager's Startup tab doesn't list scheduled tasks, so turn the task off here.")
                 font.pixelSize: Appearance.font.pixelSize.smaller
                 color: Appearance.colors.colSubtext
                 wrapMode: Text.Wrap
@@ -1080,8 +1080,8 @@ ContentPage {
                 Layout.topMargin: 6
                 visible: (WindowsNative.autostart?.selfStartupError ?? "") !== ""
                 text: (WindowsNative.autostart?.selfStartupFellBack ?? false)
-                    ? Translation.tr("Windows didn't let ii create the scheduled task (%1), so it starts from the startup registry entry instead.").arg(WindowsNative.autostart?.selfStartupError ?? "")
-                    : Translation.tr("Windows didn't accept the last change to how ii starts (%1).").arg(WindowsNative.autostart?.selfStartupError ?? "")
+                    ? Translation.tr("Windows didn't let Riceport create the scheduled task (%1), so it starts from the startup registry entry instead.").arg(WindowsNative.autostart?.selfStartupError ?? "")
+                    : Translation.tr("Windows didn't accept the last change to how Riceport starts (%1).").arg(WindowsNative.autostart?.selfStartupError ?? "")
             }
 
             RowLayout {
@@ -1257,11 +1257,11 @@ ContentPage {
 
             ContentSubsection {
                 Layout.topMargin: 10
-                title: Translation.tr("Start with ii")
+                title: Translation.tr("Start with Riceport")
 
                 W.StyledText {
                     Layout.fillWidth: true
-                    text: Translation.tr("Apps ii itself opens when the shell starts, each on its own workspace.")
+                    text: Translation.tr("Apps Riceport itself opens when the shell starts, each on its own workspace.")
                     font.pixelSize: Appearance.font.pixelSize.smaller
                     color: Appearance.colors.colSubtext
                     wrapMode: Text.Wrap

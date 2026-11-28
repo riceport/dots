@@ -149,7 +149,7 @@ ContentPage {
                 Layout.fillWidth: true
                 visible: Platform.isWindows && Config.options.windowsPort.backgroundBehindIcons && !Config.options.windowsPort.ownWallpaper
                 materialIcon: "info"
-                text: Translation.tr("Windows is drawing the wallpaper, so transitions, blur and the centered wallpaper don't show. Turn on \"Draw ii's own wallpaper\" under Windows desktop to use them.")
+                text: Translation.tr("Windows is drawing the wallpaper, so transitions, blur and the centered wallpaper don't show. Turn on \"Draw Riceport's own wallpaper\" under Windows desktop to use them.")
             }
 
             GroupedList {
@@ -556,14 +556,14 @@ ContentPage {
 
                 ConfigSwitch {
                     buttonIcon: "animation"
-                    text: Translation.tr("Draw ii's own wallpaper")
+                    text: Translation.tr("Draw Riceport's own wallpaper")
                     enabled: Config.options.windowsPort.backgroundBehindIcons
                     checked: Config.options.windowsPort.ownWallpaper
                     onCheckedChanged: {
                         Config.options.windowsPort.ownWallpaper = checked;
                     }
                     W.StyledToolTip {
-                        text: Translation.tr("Off: Windows draws the wallpaper, which ii keeps the same as the one you pick, and only ii's widgets go on the desktop. Changing the wallpaper in Windows' settings changes ii's too.\nOn: ii draws its own wallpaper over Windows' one, with parallax between workspaces.")
+                        text: Translation.tr("Off: Windows draws the wallpaper, which Riceport keeps the same as the one you pick, and only Riceport's widgets go on the desktop. Changing the wallpaper in Windows' settings changes Riceport's too.\nOn: Riceport draws its own wallpaper over Windows' one, with parallax between workspaces.")
                     }
                 }
             }
