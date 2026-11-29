@@ -106,20 +106,21 @@ Item {
                 onCleared: root.close()
             }
 
+            readonly property real shadowMargin: Platform.isWindows
+                ? Math.ceil(menuShadow.blur + menuShadow.spread + Math.max(Math.abs(menuShadow.offset.x), Math.abs(menuShadow.offset.y)))
+                : Appearance.sizes.elevationMargin
+
             color: "transparent"
+            inputOnlyMask: Platform.isWindows
             mask: Region {
                 item: menuInputArea
             }
-            implicitWidth: menuBackground.implicitWidth + Appearance.sizes.elevationMargin * 2
-            implicitHeight: menuBackground.implicitHeight + Appearance.sizes.elevationMargin * 2
+            implicitWidth: menuBackground.implicitWidth + contextPopup.shadowMargin * 2
+            implicitHeight: menuBackground.implicitHeight + contextPopup.shadowMargin * 2
 
             Item {
                 id: menuInputArea
                 anchors.fill: menuBackground
-            }
-
-            StyledRectangularShadow {
-                target: menuBackground
             }
 
             Rectangle {
@@ -134,13 +135,19 @@ Item {
                 focus: true
                 Keys.onEscapePressed: root.close()
 
-                opacity: 0
+                opacity: Platform.isWindows ? 1 : 0
                 transform: Scale {
                     id: menuScale
                     origin.x: contextPopup.side === Edges.Right ? 0 : contextPopup.side === Edges.Left ? menuBackground.width : menuBackground.width / 2
                     origin.y: contextPopup.side === Edges.Top ? menuBackground.height : menuBackground.height / 2
                     xScale: DockStyle.vertical ? 0.01 : 0.8
                     yScale: DockStyle.vertical ? 0.8 : 0.01
+                }
+
+                StyledRectangularShadow {
+                    id: menuShadow
+                    target: menuBackground
+                    z: -1
                 }
 
                 Component.onCompleted: openAnim.start()
