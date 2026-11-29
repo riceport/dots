@@ -705,7 +705,8 @@ JsonAdapter {
             }
         }
         property JsonObject decoration: JsonObject {
-            property string corners: "default"
+            property string corners: "environment"
+            property int cornerRadius: 18
             property real activeOpacity: 1
             property real inactiveOpacity: 1
         }

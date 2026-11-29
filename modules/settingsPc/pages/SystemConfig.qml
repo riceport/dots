@@ -503,11 +503,21 @@ ContentPage {
                                 Config.options.windowsPort.decoration.corners = newValue;
                             }
                             options: [
-                                { displayName: Translation.tr("Default"), icon: "settings_backup_restore", value: "default" },
-                                { displayName: Translation.tr("Rounded"), icon: "rounded_corner", value: "round" },
-                                { displayName: Translation.tr("Slightly rounded"), icon: "crop_square", value: "roundSmall" },
-                                { displayName: Translation.tr("Square"), icon: "square", value: "square" }
+                                { displayName: Translation.tr("Your environment's"), icon: "auto_awesome", value: "environment" },
+                                { displayName: Translation.tr("Windows"), icon: "desktop_windows", value: "windows" },
+                                { displayName: Translation.tr("Custom"), icon: "tune", value: "custom" }
                             ]
+                        }
+                        ConfigSpinBox {
+                            visible: Config.options.windowsPort.decoration.corners === "custom"
+                            icon: "rounded_corner"
+                            text: Translation.tr("Corner radius")
+                            value: Config.options.windowsPort.decoration.cornerRadius
+                            from: 0; to: 50; stepSize: 1
+                            onValueChanged: {
+                                if (value !== Config.options.windowsPort.decoration.cornerRadius)
+                                    Config.options.windowsPort.decoration.cornerRadius = value;
+                            }
                         }
                     }
                 }

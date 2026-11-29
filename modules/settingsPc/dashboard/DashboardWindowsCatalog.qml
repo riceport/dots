@@ -238,12 +238,12 @@ QtObject {
             get: () => Config.options.windowsPort.decoration.corners,
             set: v => { Config.options.windowsPort.decoration.corners = v; },
             options: [
-                { displayName: Translation.tr("Default"), icon: "settings_backup_restore", value: "default" },
-                { displayName: Translation.tr("Rounded"), icon: "rounded_corner", value: "round" },
-                { displayName: Translation.tr("Slightly rounded"), icon: "crop_square", value: "roundSmall" },
-                { displayName: Translation.tr("Square"), icon: "square", value: "square" }
+                { displayName: Translation.tr("Your environment's"), icon: "auto_awesome", value: "environment" },
+                { displayName: Translation.tr("Windows"), icon: "desktop_windows", value: "windows" },
+                { displayName: Translation.tr("Custom"), icon: "tune", value: "custom" }
             ]
         },
+        "windows:Corner radius": { type: "spin", get: () => Config.options.windowsPort.decoration.cornerRadius, set: v => { Config.options.windowsPort.decoration.cornerRadius = v; }, from: 0, to: 50, stepSize: 1 },
         "windows:Active border": {
             type: "select",
             get: () => Config.options.hyprland.general.borderColor.activeRole,
@@ -442,7 +442,8 @@ QtObject {
         {
             page: "global:windows", title: Translation.tr("Borders and corners"), icon: "rounded_corner", when: "windwm", cards: [
                 { type: "select", key: "windows:Window borders", title: Translation.tr("Window borders"), icon: "border_outer", kw: "window borders system palette none" },
-                { type: "select", key: "windows:Window corners", title: Translation.tr("Window corners"), icon: "rounded_corner", kw: "window corners rounded square" }
+                { type: "select", key: "windows:Window corners", title: Translation.tr("Window corners"), icon: "rounded_corner", kw: "window corners rounded square" },
+                { type: "spin", when: "wincustomcorners", key: "windows:Corner radius", title: Translation.tr("Corner radius (px)"), icon: "rounded_corner", kw: "window corners radius pixels custom rounding" }
             ]
         },
         {

@@ -189,6 +189,7 @@ Item {
         if (when === "winlayoutdwindle") return !["master", "scrolling"].includes(layout);
         if (when === "winlayoutmaster") return layout === "master";
         if (when === "winlayoutscrolling") return layout === "scrolling";
+        if (when === "wincustomcorners") return Config.options.windowsPort.decoration.corners === "custom";
         if (when === "winforcesplit") return !["master", "scrolling"].includes(layout) && !Config.options.windowsPort.tiling.smartSplit;
         if (when === "windwm") return dwm;
         if (when === "winbordercolors") return dwm && Config.options.hyprland.general.borderSize > 0 && Config.options.hyprland.general.borderColor.enable;

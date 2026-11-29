@@ -277,6 +277,14 @@ ShellRoot {
     Binding {
         when: Platform.isWindows && Config.ready && WindowsNative.ready
         target: WindowsNative.windowManager
+        property: "cornerRadius"
+        value: Config.options.windowsPort.decoration.corners === "custom"
+            ? Config.options.windowsPort.decoration.cornerRadius
+            : Appearance.rounding.windowRounding
+    }
+    Binding {
+        when: Platform.isWindows && Config.ready && WindowsNative.ready
+        target: WindowsNative.windowManager
         property: "hideDesktopPopup"
         value: Config.options.windowsPort.hideDesktopPopup
     }
