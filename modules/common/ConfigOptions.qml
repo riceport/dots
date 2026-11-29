@@ -669,7 +669,7 @@ JsonAdapter {
         property bool hideDesktopPopup: true
         property bool dockStableHover: true
         property bool backgroundBehindIcons: true
-        property bool ownWallpaper: false
+        property bool ownWallpaper: true
         property bool superDrag: true
         property bool touchpadSwipe: true
         property bool touchpadMove: true
