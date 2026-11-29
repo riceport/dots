@@ -21,7 +21,7 @@ QSWin.NativeScreenCorners {
         return corner === 0 || corner === 1;
     }
 
-    shown: root.showFakeRounding && !GlobalStates.regionSelectorOpen
+    shown: root.showFakeRounding
     color: "#000000"
     radius: Appearance.rounding.screenRounding
     hotEnabled: Config.options.sidebar.cornerOpen.enable && !root.fullscreen
