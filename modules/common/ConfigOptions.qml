@@ -550,7 +550,7 @@ JsonAdapter {
     }
 
     property JsonObject dock: JsonObject {
-        property bool enable: false
+        property bool enable: Platform.isWindows
         property bool monochromeIcons: true
         property real height: 60
         property real hoverRegionHeight: 2
@@ -616,7 +616,7 @@ JsonAdapter {
 
     property JsonObject light: JsonObject {
         property JsonObject night: JsonObject {
-            property bool automatic: true
+            property bool automatic: !Platform.isWindows
             property string from: "19:00" // Format: "HH:mm", 24-hour time
             property string to: "06:30"   // Format: "HH:mm", 24-hour time
             property int colorTemperature: 5000
@@ -663,6 +663,7 @@ JsonAdapter {
         property string terminalThemeChoice: "ask"
         property int pinsVersion: 0
         property bool sharedWallpaper: false
+        property bool hideWindowsTaskbar: true
         property bool taskbarHoverOnly: true
         property bool nativeTaskbar: false
         property bool hideDesktopPopup: true

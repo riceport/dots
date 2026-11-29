@@ -69,16 +69,13 @@ ShellRoot {
         when: Platform.isWindows && Config.ready && WindowsNative.ready
         target: WindowsNative.taskbar
         property: "hoverOnly"
-        value: Config.options.windowsPort.taskbarHoverOnly && !Config.options.windowsPort.nativeTaskbar
+        value: false
     }
     Binding {
         when: Platform.isWindows && Config.ready && WindowsNative.ready
         target: WindowsNative.taskbar
         property: "alwaysHidden"
-        value: ((Config.options.panelFamily === "ii" && Config.options.dock.enable)
-                || Config.options.panelFamily === "waffle")
-            && Config.options.windowsPort.taskbarHoverOnly
-            && !Config.options.windowsPort.nativeTaskbar
+        value: Config.options.windowsPort.hideWindowsTaskbar && !Config.options.windowsPort.nativeTaskbar
     }
     Binding {
         when: Platform.isWindows && WindowsNative.ready && WindowsNative.taskbar?.suppressSnapBar !== undefined
@@ -125,11 +122,6 @@ ShellRoot {
         target: WindowsNative.windowManager
         property: "dimInactive"
         value: Config.options.windowsPort.dimInactive
-    }
-    readonly property bool nativeTaskbarTakesOver: Platform.isWindows && Config.ready && WindowsNative.ready && Config.options.panelFamily === "ii" && Config.options.windowsPort.nativeTaskbar && Config.options.windowsPort.taskbarHoverOnly
-    onNativeTaskbarTakesOverChanged: {
-        if (root.nativeTaskbarTakesOver)
-            Qt.callLater(() => WindowsNative.taskbar.turnOffAutoHide());
     }
     readonly property bool startupSettled: Platform.isWindows && Config.ready && WindowsNative.ready && (WindowsNative.startupGate?.settled ?? false)
     onStartupSettledChanged: {

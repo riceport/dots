@@ -1028,13 +1028,13 @@ ContentPage {
                 ConfigSwitch {
                     buttonIcon: "web_traffic"
                     enabled: !Config.options.windowsPort.nativeTaskbar
-                    text: Translation.tr("Show only when the cursor touches its screen edge")
-                    checked: Config.options.windowsPort.taskbarHoverOnly
+                    text: Translation.tr("Hide Windows taskbar")
+                    checked: Config.options.windowsPort.hideWindowsTaskbar
                     onCheckedChanged: {
-                        Config.options.windowsPort.taskbarHoverOnly = checked;
+                        Config.options.windowsPort.hideWindowsTaskbar = checked;
                     }
                     W.StyledToolTip {
-                        text: Translation.tr("Keeps Windows from bringing the taskbar up when an app flashes or nothing else is focused.\nTurns on the taskbar's auto-hide while enabled. Turn it off to keep the taskbar on screen together with Riceport's bar.")
+                        text: Translation.tr("Hides the Windows taskbar and releases its space for Riceport, independently of the dock. Turn this off to use both. Does not change Windows auto-hide.")
                     }
                 }
             }

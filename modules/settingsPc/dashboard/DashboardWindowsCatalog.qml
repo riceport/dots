@@ -103,7 +103,7 @@ QtObject {
             }
         },
         "windows:Native taskbar": { type: "switch", get: () => Config.options.windowsPort.nativeTaskbar, set: v => { Config.options.windowsPort.nativeTaskbar = v; } },
-        "windows:Taskbar hover only": { type: "switch", get: () => Config.options.windowsPort.taskbarHoverOnly, set: v => { Config.options.windowsPort.taskbarHoverOnly = v; } },
+        "windows:Hide Windows taskbar": { type: "switch", get: () => Config.options.windowsPort.hideWindowsTaskbar, set: v => { Config.options.windowsPort.hideWindowsTaskbar = v; } },
         "windows:Touchpad swipe": { type: "switch", get: () => Config.options.windowsPort.touchpadSwipe, set: v => { Config.options.windowsPort.touchpadSwipe = v; } },
         "windows:Touchpad move": { type: "switch", get: () => Config.options.windowsPort.touchpadMove, set: v => { Config.options.windowsPort.touchpadMove = v; } },
         "windows:Remove empty desktops": { type: "switch", get: () => Config.options.windowsPort.removeEmptyDesktops, set: v => { Config.options.windowsPort.removeEmptyDesktops = v; } },
@@ -411,7 +411,7 @@ QtObject {
         {
             page: "global:windows", title: Translation.tr("Taskbar & touchpad"), icon: "swipe", when: "windows", cards: [
                 { type: "toggle", w: 2, key: "windows:Native taskbar", title: Translation.tr("Use the Windows taskbar instead of Riceport's bar"), icon: "call_to_action", kw: "windows taskbar native bar" },
-                { type: "toggle", w: 2, key: "windows:Taskbar hover only", title: Translation.tr("Show only when the cursor touches its screen edge"), icon: "vertical_align_bottom", kw: "taskbar hover edge auto hide" },
+                { type: "toggle", w: 2, key: "windows:Hide Windows taskbar", title: Translation.tr("Hide Windows taskbar"), icon: "vertical_align_bottom", kw: "taskbar hide dock windows" },
                 { type: "toggle", w: 2, key: "windows:Touchpad swipe", title: Translation.tr("Four fingers switch workspaces"), icon: "swipe", kw: "touchpad four fingers swipe workspaces overview gesture" },
                 { type: "toggle", w: 2, key: "windows:Touchpad move", title: Translation.tr("Three fingers move the window"), icon: "pan_tool", kw: "touchpad three fingers move window pinch fullscreen gesture" },
                 { type: "toggle", w: 2, key: "windows:Remove empty desktops", title: Translation.tr("Remove empty workspaces"), icon: "delete_sweep", kw: "remove empty workspaces desktops" }
