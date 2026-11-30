@@ -11,6 +11,7 @@ import Quickshell.Hyprland
 Scope { // Scope
     id: root
     property bool detach: false
+    property real detachedWidth: Appearance.sizes.sidebarWidth
     property bool pin: false
     property Component contentComponent: DockStyle.pcFeatures ? pcContent : iiContent
     Component {
@@ -157,6 +158,7 @@ Scope { // Scope
     onDetachChanged: {
         root.ensureSidebarContent();
         if (root.detach) {
+            root.detachedWidth = sidebarLoader.item.sidebarWidth;
             GlobalFocusGrab.removeDismissable(sidebarLoader.item) // Remove sidebar from the focus grab system
             sidebarContent.parent = null; // Detach content from sidebar
             sidebarLoader.active = false; // Unload sidebar
@@ -273,9 +275,19 @@ Scope { // Scope
             property var contentParent: detachedSidebarBackground
             color: "transparent"
 
+            title: Platform.isWindows ? Translation.tr("Left sidebar") : ""
+            implicitWidth: Platform.isWindows ? Math.max(1, Math.min(root.detachedWidth, (screen?.width ?? 1920) - 32)) : 100
+            implicitHeight: Platform.isWindows ? Math.max(1, Math.min(760, (screen?.height ?? 1080) - 100)) : 100
+
             visible: GlobalStates.sidebarLeftOpen
             onVisibleChanged: {
-                if (!visible) GlobalStates.sidebarLeftOpen = false;
+                if (!visible) {
+                    GlobalStates.sidebarLeftOpen = false;
+                } else if (Platform.isWindows) {
+                    const window = detachedSidebarBackground.Window.window;
+                    if (window)
+                        WindowsNative.windowFrame?.hideTitleBar(window);
+                }
             }
             
             Rectangle {
