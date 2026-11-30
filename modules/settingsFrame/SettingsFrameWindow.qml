@@ -346,6 +346,56 @@ FloatingWindow {
                     }
 
                     RippleButton {
+                        id: communityCard
+                        Layout.fillWidth: true
+                        implicitHeight: 52
+                        buttonRadius: Appearance.rounding.normal
+                        colBackground: Appearance.colors.colLayer2
+                        colBackgroundHover: Appearance.colors.colLayer2Hover
+                        onClicked: Qt.openUrlExternally("https://discord.gg/xzzdX2DJQR")
+
+                        contentItem: RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 12
+                            anchors.rightMargin: 12
+                            spacing: 10
+
+                            MaterialSymbol {
+                                text: "forum"
+                                iconSize: Appearance.font.pixelSize.larger
+                                color: Appearance.colors.colSubtext
+                            }
+
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: -2
+
+                                StyledText {
+                                    Layout.fillWidth: true
+                                    text: Translation.tr("Community")
+                                    elide: Text.ElideRight
+                                    font.pixelSize: Appearance.font.pixelSize.normal
+                                    color: Appearance.colors.colOnLayer2
+                                }
+
+                                StyledText {
+                                    Layout.fillWidth: true
+                                    text: Translation.tr("Join our Discord")
+                                    elide: Text.ElideRight
+                                    font.pixelSize: Appearance.font.pixelSize.smaller
+                                    color: Appearance.colors.colSubtext
+                                }
+                            }
+
+                            MaterialSymbol {
+                                text: "open_in_new"
+                                iconSize: Appearance.font.pixelSize.normal
+                                color: Appearance.colors.colSubtext
+                            }
+                        }
+                    }
+
+                    RippleButton {
                         id: globalCard
                         visible: Platform.isWindows
                         Layout.fillWidth: true
