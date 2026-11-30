@@ -366,6 +366,14 @@ ShellRoot {
     readonly property string wantedEnvironmentFamily: Config.options.appearance.visualStyle === "end4pc" ? "end4pc" : "ii"
     property string environmentFamily: root.wantedEnvironmentFamily
     property bool environmentSwapping: false
+
+    Binding {
+        target: WindowsNative.tiling
+        property: "environmentChanging"
+        value: root.environmentSwapping
+        when: WindowsNative.tiling !== null && "environmentChanging" in WindowsNative.tiling
+    }
+
     property string pendingEnvironment: ""
     onWantedEnvironmentFamilyChanged: {
         if (!Config.ready || root.environmentFamily === "") {
