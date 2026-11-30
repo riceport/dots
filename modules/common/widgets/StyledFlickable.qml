@@ -7,6 +7,7 @@ Flickable {
     maximumFlickVelocity: 3500
     boundsBehavior: Flickable.DragOverBounds
 
+    property bool customWheel: true
     property real mouseScrollFactor: Config?.options.interactions.scrolling.mouseScrollFactor ?? 50
     property real mouseScrollDeltaThreshold: Config?.options.interactions.scrolling.mouseScrollDeltaThreshold ?? 120
     property real touchpadSensitivity: Config?.options.interactions.scrolling.touchpadSensitivity ?? 3.75
@@ -22,7 +23,7 @@ Flickable {
     }
 
     MouseArea {
-        visible: Config?.options.interactions.scrolling.fasterTouchpadScroll
+        visible: root.customWheel && Config?.options.interactions.scrolling.fasterTouchpadScroll
         anchors.fill: parent
         acceptedButtons: Qt.NoButton
         onWheel: function(wheelEvent) {
@@ -42,7 +43,7 @@ Flickable {
     }
 
     Behavior on contentY {
-        enabled: !inertialScrollEngine.touchpadActive
+        enabled: root.customWheel && !inertialScrollEngine.touchpadActive
         NumberAnimation {
             id: scrollAnim
             duration: Appearance.animation.scroll.duration

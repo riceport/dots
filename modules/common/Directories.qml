@@ -87,7 +87,8 @@ Singleton {
         : FileUtils.trimFileProtocol(`${Directories.config}/illogical-impulse`)
     property string configDefaultsPath: Directories.riceport ? `${Directories.riceportRoot}/cache/config.defaults.json`
         : `${Directories.shellConfig}/config.defaults.json`
-    property string userKeybindsPath: Directories.riceport ? `${Directories.userDir}/keybinds.json` : `${Directories.shellConfig}/keybinds.json`
+    readonly property string sharedKeybindsPath: Directories.riceport ? `${Directories.userDir}/keybinds.json` : ""
+    property string userKeybindsPath: `${Directories.shellConfig}/keybinds.json`
     property string shellConfigName: "config.json"
     property string shellConfigPath: `${Directories.shellConfig}/${Directories.shellConfigName}`
     property string userPresetsPath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/presets`)

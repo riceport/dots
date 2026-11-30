@@ -30,7 +30,16 @@ Item {
                 clip: true
                 anchors.fill: parent
                 anchors.margins: Appearance.rounding.small
-                contentHeight: height
+                customWheel: !Platform.isWindows
+                flickableDirection: Flickable.AutoFlickIfNeeded
+                contentHeight: Platform.isWindows ? Math.max(height, flow.childrenRect.y + flow.childrenRect.height) : height
+                ScrollBar.vertical: StyledScrollBar {
+                    active: (Platform.isWindows && size < 1) || hovered || pressed
+                }
+                ScrollBar.horizontal: StyledScrollBar {
+                    active: size < 1 || hovered || pressed
+                    policy: Platform.isWindows ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
+                }
                 contentWidth: flow.implicitWidth
                 Flow {
                     id: flow
@@ -50,6 +59,12 @@ Item {
             ScrollEdgeFade {
                 target: flickable
                 vertical: false
+                color: Appearance.colors.colLayer0Base
+            }
+
+            ScrollEdgeFade {
+                target: flickable
+                visible: Platform.isWindows
                 color: Appearance.colors.colLayer0Base
             }
         }

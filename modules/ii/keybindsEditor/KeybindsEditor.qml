@@ -23,6 +23,7 @@ Scope {
     property var defaultBinds: []
     property var defaultIds: []
     property bool usingUserFile: false
+    property string loadedUserPath: ""
     property string loadError: ""
     property string filter: ""
     property int editingIndex: -1
@@ -140,11 +141,13 @@ Scope {
         root.editingIndex = -1;
         root.recording = false;
         root.loadError = "";
-        root.usingUserFile = root.exists(root.userPath);
+        root.loadedUserPath = root.userPath;
+        const source = root.exists(root.loadedUserPath) ? root.loadedUserPath : Directories.sharedKeybindsPath;
+        root.usingUserFile = source.length > 0 && root.exists(source);
         const defaults = root.readJson(root.defaultPath);
         root.defaultBinds = (defaults && Array.isArray(defaults.binds)) ? defaults.binds : [];
         root.defaultIds = root.idsFor(root.defaultBinds);
-        const user = root.usingUserFile ? root.readJson(root.userPath) : null;
+        const user = root.usingUserFile ? root.readJson(source) : null;
         if (root.usingUserFile && (!user || !Array.isArray(user.binds))) {
             root.doc = null;
             root.bases = [];
@@ -348,13 +351,13 @@ Scope {
         };
     }
 
-    function save(openAfter) {
-        if (!root.doc) return;
+    function save(openAfter, document) {
+        if (!root.doc && !document) return;
         const writer = writerComponent.createObject(root, {
-            "path": root.userPath,
-            "openAfter": openAfter === true
+            "targetPath": root.loadedUserPath,
+            "openAfter": openAfter === true, "reloadAfter": document !== undefined
         });
-        writer.setText(root.serialize(root.sparseDoc()));
+        writer.setText(root.serialize(document ?? root.sparseDoc()));
         root.usingUserFile = true;
     }
 
@@ -477,9 +480,13 @@ Scope {
         }
         root.resetArmed = false;
         saveTimer.stop();
-        if (root.exists(root.userPath))
-            WindowsNative.fsUtils?.removeFile(root.userPath);
-        root.load();
+        if (Directories.sharedKeybindsPath.length > 0 && root.exists(Directories.sharedKeybindsPath)) {
+            root.save(false, { "extends": "defaults", "binds": [] });
+        } else {
+            if (root.exists(root.loadedUserPath))
+                WindowsNative.fsUtils?.removeFile(root.loadedUserPath);
+            root.load();
+        }
     }
 
     function openFile() {
@@ -492,11 +499,18 @@ Scope {
         else root.openFileNow();
     }
 
-    function openFileNow() {
-        if (!Qt.openUrlExternally(`file:///${root.userPath}`))
-            Quickshell.execDetached(["notepad.exe", root.userPath.replace(/\//g, "\\")]);
+    function openFileNow(path = root.loadedUserPath) {
+        if (!Qt.openUrlExternally(`file:///${path}`))
+            Quickshell.execDetached(["notepad.exe", path.replace(/\//g, "\\")]);
     }
 
+    onUserPathChanged: {
+        if (saveTimer.running) {
+            saveTimer.stop();
+            root.save(false);
+        }
+        if (root.open) root.load();
+    }
     onOpenChanged: if (root.open) root.load()
     onFilterChanged: root.rebuild()
 
@@ -515,11 +529,16 @@ Scope {
     Component {
         id: writerComponent
         FileView {
+            required property string targetPath
             property bool openAfter: false
+            property bool reloadAfter: false
+            path: targetPath
             preload: false
             printErrors: false
             onSaved: {
-                if (openAfter) root.openFileNow();
+                if (openAfter) root.openFileNow(targetPath);
+                if (reloadAfter && targetPath === root.loadedUserPath && root.open)
+                    root.load();
                 destroy();
             }
             onSaveFailed: destroy()
