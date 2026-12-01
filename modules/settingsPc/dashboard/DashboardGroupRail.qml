@@ -128,7 +128,6 @@ ColumnLayout {
         }
     }
 
-    // Keep tabs stacked at the top on tall panels instead of spreading them out.
     Item {
         Layout.fillHeight: true
     }

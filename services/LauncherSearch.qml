@@ -552,7 +552,6 @@ Singleton {
                 }));
             }).filter(Boolean);
         } else if (root.omniOn("enableAiShortcuts") && /^(?:gpt|chatgpt|claude|ai)\b/i.test(root.query.trim())) {
-            // Optional AI quick-launch prefixes: gpt, chatgpt, claude, ai
             const fullTrimmed = root.query.trim();
             const firstSpace = fullTrimmed.indexOf(" ");
             const prefix = (firstSpace !== -1 ? fullTrimmed.slice(0, firstSpace) : fullTrimmed).toLowerCase();
@@ -605,7 +604,6 @@ Singleton {
                 }
             })];
         } else if (root.omniOn("enableSpotify") && /^[pqPQ](\s+.*)?$/.test(root.query)) {
-            // Optional Spotify Play (p <song>) or Queue (q <song>)
             const isPlay = root.query[0].toLowerCase() === "p";
             const songQuery = root.query.replace(/^[pqPQ]\s*/, "").trim();
 
@@ -801,7 +799,6 @@ Singleton {
             return null;
         }).filter(Boolean);
 
-        //////// File & Folder Search with "/" /////////
         if (root.omniOn("enableFileSearch") && root.query.startsWith("/")) {
             let fileItems = [];
             if (root.lastFileQuery === root.query && root.fileSearchResults.length > 0) {
@@ -840,7 +837,6 @@ Singleton {
             return exactActionMatch ? launcherActionObjects.concat(fileItems) : fileItems.concat(launcherActionObjects);
         }
 
-        //////// Direct domain / URL -> open in Default Browser /////////
         const trimmedQuery = root.query.trim();
         let domainResultObject = null;
         if (root.omniOn("enableDirectUrl")) {
@@ -890,7 +886,6 @@ Singleton {
         ////////// Launcher actions ////////////
         result = result.concat(launcherActionObjects);
 
-        //////// Smart Suggestions (Browser History + Launcher History) /////////
         if (root.omniOn("enableBrowserHistory") && root.lastSuggestionQuery === trimmedQuery.toLowerCase() && root.smartSuggestions.length > 0) {
             for (let i = 0; i < root.smartSuggestions.length; i++) {
                 const s = root.smartSuggestions[i];

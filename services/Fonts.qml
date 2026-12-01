@@ -8,7 +8,6 @@ Singleton {
     id: root
     property string iconMaterialFamily: materialSymbolsLoader.name
 
-    // Bundled in assets/fonts/handwriting, used by the desktop text widget
     readonly property list<string> handwritingFamilies: ["Caveat", "Dancing Script", "Pacifico", "Indie Flower", "Great Vibes", "Permanent Marker", "Patrick Hand", "Kalam"]
 
     FontLoader {

@@ -1,12 +1,6 @@
 import QtQuick
 import qs.modules.common
 
-/**
- * Apply shared touchpad sensitivity after content and nested controls have
- * received input. Mouse-wheel notches and horizontal-only gestures use Qt.
- * In ScrollView, declare this as an object property to keep it out of the
- * control's default contentData. TextArea still supplies the content size.
- */
 MouseArea {
     id: root
 
@@ -15,16 +9,11 @@ MouseArea {
     property real touchpadSensitivity: Config.options.interactions.scrolling.touchpadSensitivity
     readonly property bool scrolling: scrollTimer.running
 
-    // Normalize old absolute values against 450, preserving ratios rather
-    // than the old absolute movement speed.
     readonly property real relativeFactor: touchpadScrollFactor > 10
         ? touchpadScrollFactor / 450 : Math.max(0, touchpadScrollFactor)
     property bool _pixelGesture: false
-    // Keep ownership until the phase reset, even when the inactivity timer expires.
     property bool _enhancedGesture: false
 
-    // Stay in the viewport, behind content so nested views and wheel controls
-    // can handle input before it reaches this area's native Flickable parent.
     parent: flickable.contentItem
     x: flickable.contentX
     y: flickable.contentY
@@ -43,8 +32,6 @@ MouseArea {
         onTriggered: root._pixelGesture = false
     }
 
-    // Native Qt tracking cannot resume halfway through our direct movement:
-    // it still has the old press origin. Chain enhanced movement explicitly.
     function chainScroll(event) {
         event.accepted = true
         for (let ancestor = root.flickable.parent; ancestor; ancestor = ancestor.parent) {
@@ -70,20 +57,15 @@ MouseArea {
             root._pixelGesture = false
             root._enhancedGesture = false
             scrollTimer.stop()
-            // Qt needs gesture begin/end events to maintain its own tracking.
             return
         }
-        // A horizontal-only gesture starts with native Qt scrolling. Once
-        // enhanced tracking starts, keep both axes on the same path until end.
         if (!root._enhancedGesture && dy === 0 && py === 0) return
-        // A mouse notch must pass through even just after a pixel gesture.
         if (px === 0 && py === 0 && dy !== 0 && Math.abs(dy) % 120 === 0) return
 
         root._enhancedGesture = true
         if (px !== 0 || py !== 0) root._pixelGesture = true
         scrollTimer.restart()
         if (px === 0 && py === 0 && root._pixelGesture) {
-            // Ignore a rounded-to-zero pixel sample without changing units.
             event.accepted = true
             return
         }

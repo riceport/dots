@@ -21,8 +21,6 @@ Item {
     readonly property bool recording: Platform.isWindows && ScreenshotAction.windowsNativeRecording
     property int recordingSeconds: 0
 
-    // From the settings, not rowLayout.visibleChildren: those turn false whenever this item is hidden,
-    // so a hidden group could never show again after the bar was rebuilt.
     readonly property var shown: Config.options.bar.utilButtons
     readonly property bool hasContent: shown.showScreenSnip || shown.showScreenRecord || shown.showColorPicker
         || shown.showKeyboardToggle || shown.showWallpaperToggle || shown.showMicToggle

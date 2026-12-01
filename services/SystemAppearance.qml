@@ -148,8 +148,6 @@ Singleton {
     }
 
     function applyIconScheme() {
-        // Config writes are debounced (50 ms). Wait for the new options to hit
-        // disk before the manager reads them.
         iconApplyTimer.restart()
     }
 
