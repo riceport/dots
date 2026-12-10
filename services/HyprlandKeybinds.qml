@@ -67,7 +67,31 @@ Singleton {
         "enter": "Return", "esc": "Escape", "backspace": "BackSpace", "del": "Delete", "ins": "Insert",
     })
 
-    function windowsBindToHyprland(bind) {
+    function windowsDescription(bind, key, dispatcher, arg, layout) {
+        const description = bind.description ?? "";
+        if (!description || bind.mechanism === "unavailable" || dispatcher === "noop") return "";
+        const command = arg.trim().split(/\s+/)[0];
+        if (dispatcher === "native" && (key === "mouse_left" || key === "mouse_right"))
+            return layout === "scrolling" ? description : "";
+        if (dispatcher === "togglesplit" || (dispatcher === "layoutmsg" && ["togglesplit", "swapsplit"].includes(command)))
+            return layout === "dwindle" ? description : "";
+        if (dispatcher === "layoutmsg") {
+            if (["mfact", "focusmaster", "swapwithmaster"].includes(command) && layout !== "master")
+                return "";
+            if (["move", "colresize", "fit", "focus", "movewindowto", "swapcol", "promote", "center", "centercolumn", "togglefit"].includes(command)
+                    && layout !== "scrolling")
+                return "";
+            if (command === "splitratio" && /^Window: Split ratio [+-]$/.test(description)) {
+                const label = layout === "master" ? "Master area width" : (layout === "scrolling" ? "Column width" : "Split ratio");
+                return "Window: " + label + " " + description.slice(-1);
+            }
+        }
+        if (dispatcher === "centerwindow" && description === "Window: Center (the column when scrolling)")
+            return layout === "scrolling" ? "Window: Center column or floating window" : "Window: Center floating window";
+        return description;
+    }
+
+    function windowsBindToHyprland(bind, layout) {
         var modmask = 0
         var key = ""
         var parts = (bind.keys ?? "").split("+")
@@ -85,7 +109,7 @@ Singleton {
             dispatcher = "global"
             arg = (bind.name ?? "").includes(":") ? bind.name : `quickshell:${bind.name}`
         } else if (bind.action === "dispatch") {
-            var request = bind.dispatch ?? ""
+            var request = (bind.dispatch ?? "").trim()
             var space = request.indexOf(" ")
             dispatcher = space === -1 ? request : request.substring(0, space)
             arg = space === -1 ? "" : request.substring(space + 1)
@@ -97,6 +121,7 @@ Singleton {
             arg = ["qs", "ipc", "call", bind.target, bind["function"], ...(bind.args ?? [])].join(" ")
         }
 
+        const description = root.windowsDescription(bind, key, dispatcher, arg, layout);
         return {
             "locked": false,
             "mouse": false,
@@ -104,23 +129,28 @@ Singleton {
             "repeat": bind.repeat ?? false,
             "longPress": false,
             "non_consuming": bind.action === "native",
-            "has_description": (bind.description ?? "").length > 0,
+            "has_description": description.length > 0,
             "modmask": modmask,
             "submap": "",
             "key": key,
             "keycode": 0,
             "catch_all": false,
-            "description": bind.description ?? "",
+            "description": description,
             "dispatcher": dispatcher,
             "arg": arg,
         }
     }
 
     readonly property var windowsBinds: Platform.isWindows ? (WindowsNative.hotkeys?.binds ?? []) : []
-    onWindowsBindsChanged: {
+    readonly property string windowsLayout: Platform.isWindows
+        ? WindowsNative.tiling?.layout ?? Config.options.hyprland.general.layout
+        : ""
+    readonly property var describedWindowsBinds: root.windowsBinds
+        .map(bind => root.windowsBindToHyprland(bind, root.windowsLayout))
+        .filter(bind => bind.has_description)
+    onDescribedWindowsBindsChanged: {
         if (!Platform.isWindows) return
-        root.keybinds = root.windowsBinds.map(bind => root.windowsBindToHyprland(bind))
+        root.keybinds = root.describedWindowsBinds
         root.updateCategories()
     }
 }
-

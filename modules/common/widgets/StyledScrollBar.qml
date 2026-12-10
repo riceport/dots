@@ -7,14 +7,16 @@ ScrollBar {
     id: root
 
     policy: ScrollBar.AsNeeded
-    topPadding: Appearance.rounding.normal
-    bottomPadding: Appearance.rounding.normal
+    leftPadding: horizontal ? Appearance.rounding.normal : 0
+    rightPadding: leftPadding
+    topPadding: vertical ? Appearance.rounding.normal : 0
+    bottomPadding: topPadding
     active: hovered || pressed
 
     contentItem: Rectangle {
-        implicitWidth: 4
-        implicitHeight: root.visualSize
-        radius: width / 2
+        implicitWidth: root.horizontal ? root.visualSize : 4
+        implicitHeight: root.vertical ? root.visualSize : 4
+        radius: (root.vertical ? width : height) / 2
         color: Appearance.colors.colOnSurfaceVariant
         
         opacity: root.policy === ScrollBar.AlwaysOn || (root.active && root.size < 1.0) ? 0.5 : 0

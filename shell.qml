@@ -374,6 +374,13 @@ ShellRoot {
         when: WindowsNative.tiling !== null && "environmentChanging" in WindowsNative.tiling
     }
 
+    Binding {
+        target: WindowsNative.hotkeys
+        property: "profile"
+        value: Directories.riceFolder(Directories.activeRice)
+        when: Platform.isWindows && Directories.riceport && Config.ready && WindowsNative.ready
+    }
+
     property string pendingEnvironment: ""
     onWantedEnvironmentFamilyChanged: {
         if (!Config.ready || root.environmentFamily === "") {

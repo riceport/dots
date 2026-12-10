@@ -63,8 +63,8 @@ Column {
     property var keyBlacklist: ["SUPER_L", "SUPER_R"]
     property var keySubstitutions: Object.assign({
         "Super": "",
-        "mouse_up": "Scroll ↓",    // ikr, weird
-        "mouse_down": "Scroll ↑",  // trust me bro
+        "mouse_up": Platform.isWindows ? "Scroll ↑" : "Scroll ↓",
+        "mouse_down": Platform.isWindows ? "Scroll ↓" : "Scroll ↑",
         "mouse_left": "Scroll ←",
         "mouse_right": "Scroll →",
         "mouse:272": "LMB",
@@ -118,6 +118,7 @@ Column {
     }
 
     function containsNonFirstRepetitive(bind) {
+        if (Platform.isWindows) return false;
         const key = bind.key;
         if (key.includes("mouse") || key.includes("page")) return false;
         // Contains non-1 number
@@ -134,6 +135,7 @@ Column {
 
     function transformKey(key) {
         const replaced = root.keySubstitutions[key] || key;
+        if (Platform.isWindows) return replaced;
         const denumbered = replaced.replace("1", "<Number>");
         const dedirectioned = denumbered.replace("Left", "<Direction>");
         return dedirectioned;
@@ -143,7 +145,7 @@ Column {
         const description = bind.description
         const regex = new RegExp("\\s*" + categoryName + "\\s*:\\s*");
         const decategorized = description.replace(regex, "");
-        if (!containsFirstRepetitive(bind)) return decategorized;
+        if (Platform.isWindows || !containsFirstRepetitive(bind)) return decategorized;
         const denumbered = decategorized.replace("1", "<Number>");
         const dedirectioned = denumbered.replace(/ \b(left|right|up|down)\b/i, " <Direction>");
         return dedirectioned;
